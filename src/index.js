@@ -3038,6 +3038,28 @@ function getNftablesChain(value) {
     return match ? { family: match[1], table: match[2], name: match[3] } : null;
 }
 
+// Assess default policies, not individual rules. An ACCEPT verdict in one
+// nftables base chain does not override a DROP verdict in another base chain
+// on the same input hook. inet chains apply to both IPv4 and IPv6.
+function assessNftablesInputPolicy(hookChains) {
+    const chains = hookChains.filter(chain =>
+        chain.hook === "input" && chain.kind === "filter" &&
+        ["inet", "ip", "ip6"].includes(chain.family));
+
+    const stackPolicy = family => {
+        const applicable = chains.filter(chain => chain.family === "inet" || chain.family === family);
+        if (applicable.some(chain => chain.policy === "drop"))
+            return "drop";
+        if (applicable.some(chain => chain.policy === "accept"))
+            return "accept";
+        return "unknown";
+    };
+
+    const ipv4 = stackPolicy("ip");
+    const ipv6 = stackPolicy("ip6");
+    return { chains, ipv4, ipv6, bothDefaultDrop: ipv4 === "drop" && ipv6 === "drop" };
+}
+
 function parseNftablesRuleset(output, persist) {
     const chains = [];
     const rules = [];
@@ -3141,8 +3163,8 @@ function parseNftablesRuleset(output, persist) {
     const hookChains = chains.filter(chain => chain.hook);
     const policySummary = summarizeNftablesPolicies(hookChains);
     const unpersisted = persist?.state === "pending" || persist?.state === "missing";
-    const inputChains = hookChains.filter(chain => chain.hook === "input");
-    const inputFiltered = inputChains.length > 0 && inputChains.every(chain => chain.policy === "drop");
+    const inputPolicy = assessNftablesInputPolicy(hookChains);
+    const inputChains = inputPolicy.chains;
     const dockerChains = chains.filter(chain => chain.docker && !chain.foreign).map(chain => `${chain.family} ${chain.table}/${chain.name}`);
     const foreignNames = [...foreignTables.keys()];
     const readOnly = editableChains.length === 0;
@@ -3150,9 +3172,9 @@ function parseNftablesRuleset(output, persist) {
 
     const notices = [];
     if (inputChains.length === 0)
-        notices.push(_("No input hook chain was found. There is no inbound filtering policy at the nftables level."));
-    else if (!inputFiltered)
-        notices.push(cockpit.format(_("Input chain default policies: $0. Incoming traffic is allowed by default."), inputChains.map(chain => chain.policy || _("None")).join(", ")));
+        notices.push(_("No nftables input filter base chains were found; other firewall mechanisms may still filter incoming traffic."));
+    else if (!inputPolicy.bothDefaultDrop)
+        notices.push(cockpit.format(_("Input default policies: IPv4 $0, IPv6 $1. Other rules may still filter traffic."), inputPolicy.ipv4.toUpperCase(), inputPolicy.ipv6.toUpperCase()));
     if (foreignNames.length)
         notices.push(cockpit.format(_("$0 is managed by $1 (usually Docker) and is not modified or saved through nftables."), foreignNames.join(", "), foreignTables.values().next().value));
     if (!serviceManaged)
@@ -3170,8 +3192,8 @@ function parseNftablesRuleset(output, persist) {
         summary: readOnly
             ? cockpit.format(_("Rules found: $0. All belong to externally managed tables$1."), rules.length, foreignNames.length ? cockpit.format(_(" ($0)"), foreignNames.join(", ")) : "")
             : cockpit.format(_("nftables rules found: $0$1."), rules.length, unpersisted ? _("; runtime rules have not been saved") : ""),
-        statusLabel: inputChains.length ? describeNftablesPolicy(inputChains[0].policy) : _("No input filtering"),
-        tone: inputFiltered && !readOnly ? "success" : "warning",
+        statusLabel: cockpit.format(_("Input defaults: IPv4 $0, IPv6 $1"), inputPolicy.ipv4.toUpperCase(), inputPolicy.ipv6.toUpperCase()),
+        tone: inputPolicy.bothDefaultDrop ? "success" : "warning",
         ruleCount: String(rules.length),
         policySummary: cockpit.format(_("Default policy: $0"), policySummary),
         details: [

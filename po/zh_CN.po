@@ -1314,3 +1314,15 @@ msgstr "nftables.service 未启用，本机防火墙不由 nftables 加载；修
 #: src/index.js
 msgid "unknown file"
 msgstr "未知文件"
+
+#: src/index.js
+msgid "No nftables input filter base chains were found; other firewall mechanisms may still filter incoming traffic."
+msgstr "未发现 nftables input 过滤基链；其他防火墙机制仍可能过滤入站流量。"
+
+#: src/index.js
+msgid "Input default policies: IPv4 $0, IPv6 $1. Other rules may still filter traffic."
+msgstr "入站默认策略：IPv4 $0、IPv6 $1。其他规则仍可能过滤流量。"
+
+#: src/index.js
+msgid "Input defaults: IPv4 $0, IPv6 $1"
+msgstr "入站默认策略：IPv4 $0、IPv6 $1"
