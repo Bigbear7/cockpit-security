@@ -6,7 +6,7 @@
   },
   "menu": {
     "index": {
-      "label": "安全",
+      "label": "Security",
       "path": "index.html",
       "order": 75,
       "keywords": [

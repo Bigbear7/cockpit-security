@@ -1,0 +1,1316 @@
+# Simplified Chinese translations for cockpit-security.
+# Preserves the original Chinese UI with English source messages.
+# SPDX-License-Identifier: LGPL-2.1-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: cockpit-security\n"
+"Report-Msgid-Bugs-To: https://github.com/Bia951/cockpit-security/issues\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/index.js
+msgid "\n\nWarning: $0 generates and saves these rules. Saving here may conflict with its configuration."
+msgstr "\n\n注意：规则由 $0 生成并持久化，这里保存的内容可能与它冲突。"
+
+#: src/index.js
+msgid " $0 manages this host's rules. Changes may be overwritten when it reloads."
+msgstr " $0 正在管理本机规则，改动可能在它重新加载时被覆盖。"
+
+#: src/index.js
+msgid " ($0)"
+msgstr "（$0）"
+
+#: src/index.js
+msgid " (active)"
+msgstr "（活动）"
+
+#: src/index.js
+msgid " (hook $0)"
+msgstr "（hook $0）"
+
+#: src/index.js
+msgid " This system does not support enabling administrative access from this page."
+msgstr " 当前环境不支持从此页面直接开启管理员权限。"
+
+#: src/index.js
+msgid " [externally managed]"
+msgstr "［外部管理］"
+
+#: src/index.js
+msgid " will be installed."
+msgstr " 将被安装。"
+
+#: src/index.js
+msgid "$0 (managed by Docker)"
+msgstr "$0（Docker 管理）"
+
+#: src/index.js
+msgid "$0 Installing software requires administrative access."
+msgstr "$0 安装软件需要管理员权限。"
+
+#: src/index.js
+msgid "$0 contains “flush ruleset”. Starting nftables.service will remove all current rules, including iptables/Docker rules."
+msgstr "$0 包含 “flush ruleset”，启动 nftables.service 会清空当前所有规则（包括 iptables/Docker 的规则）。"
+
+#: src/index.js
+msgid "$0 failed"
+msgstr "$0 失败"
+
+#: src/index.js
+msgid "$0 is managed by $1 (usually Docker) and is not modified or saved through nftables."
+msgstr "$0 由 $1 管理（通常是 Docker），不通过 nftables 修改或保存。"
+
+#: src/index.js
+msgid "$0 is managed by an external tool. Saving would include rules that do not belong to nftables."
+msgstr "$0 由外部工具管理，保存会写入不属于 nftables 的规则。"
+
+#: src/index.js
+msgid "$0 is not available in any configured software repository."
+msgstr "$0 不在任何可用软件仓库中。"
+
+#: src/index.js
+msgid "$0 is not installed."
+msgstr "$0 未安装。"
+
+#: src/index.js
+msgid "$0 manages this host's firewall and generates these rules. Changes may be overwritten when it reloads."
+msgstr "$0 正在管理这台机器的防火墙规则，这里的规则由它生成：改动可能在它重新加载时被覆盖。"
+
+#: src/index.js
+msgid "; runtime rules have not been saved"
+msgstr "；运行时规则尚未保存"
+
+#: src/index.html src/index.js
+msgid "Action"
+msgstr "动作"
+
+#: src/index.js
+msgid "Actions"
+msgstr "操作"
+
+#: src/index.js
+msgid "Active state"
+msgstr "运行状态"
+
+#: src/index.html
+msgid "Add"
+msgstr "添加"
+
+#: src/index.js
+msgid "Add UFW rule"
+msgstr "添加 UFW 规则"
+
+#: src/index.js
+msgid "Add firewalld port"
+msgstr "添加 firewalld 端口"
+
+#: src/index.js
+msgid "Add firewalld rich rule ($0/$1)"
+msgstr "firewalld 添加富规则（$0/$1）"
+
+#: src/index.js
+msgid "Add nftables rule"
+msgstr "添加 nftables 规则"
+
+#: src/index.js
+msgid "Add nftables rule to chain $0"
+msgstr "nftables 添加规则到 $0 链"
+
+#: src/index.js
+msgid "Add port"
+msgstr "添加端口"
+
+#: src/index.html src/index.js
+msgid "Add rule"
+msgstr "添加规则"
+
+#: src/index.js
+msgid "Additional packages:"
+msgstr "附加软件包："
+
+#: src/index.js
+msgid "Administrative access is required to access the Fail2Ban socket."
+msgstr "需要管理员权限才能访问 Fail2Ban 套接字。"
+
+#: src/index.js
+msgid "Administrative access is required to query jail details."
+msgstr "需要管理员权限才能查询 jail 详情。"
+
+#: src/index.js
+msgid "Administrative access is required to read $0 rules."
+msgstr "$0 规则需要管理员权限才能读取。"
+
+#: src/index.js
+msgid "Administrative access is required to read rules."
+msgstr "需要管理员权限才能读取规则。"
+
+#: src/index.js
+msgid "Administrative access is required to read system logs."
+msgstr "需要管理员权限才能读取系统日志。"
+
+#: src/index.js
+msgid "Administrative access is required to read the jail list."
+msgstr "需要管理员权限才能读取 jail 列表。"
+
+#: src/index.js
+msgid "Administrative access is required to view jail details."
+msgstr "需要管理员权限才能查看 jail 详情。"
+
+#: src/index.js
+msgid "Administrative access is required to view rules."
+msgstr "需要管理员权限才能查看规则。"
+
+#: src/index.js
+msgid "Administrative access is required."
+msgstr "需要管理员访问权限。"
+
+#: src/index.js
+msgid "Administrative access required"
+msgstr "需要管理员权限"
+
+#: src/index.js
+msgid "Administrative access required."
+msgstr "需要管理员权限。"
+
+#: src/index.html src/index.js
+msgid "All services"
+msgstr "全部服务"
+
+#: src/index.js
+msgid "Allow firewalld port $0/$1"
+msgstr "firewalld 放行端口 $0/$1"
+
+#: src/index.js
+msgid "Apply"
+msgstr "应用"
+
+#: src/index.html src/index.js
+msgid "Authenticate"
+msgstr "验证"
+
+#: src/index.js
+msgid "Authenticate to gain administrative access"
+msgstr "请验证以获取管理员权限"
+
+#: src/index.js
+msgid "Authenticating..."
+msgstr "验证中..."
+
+#: src/index.html
+msgid "Authentication method"
+msgstr "验证方式"
+
+#: src/index.html src/index.js
+msgid "Banned IP addresses"
+msgstr "封禁 IP"
+
+#: src/index.js
+msgid "Boot policy"
+msgstr "开机策略"
+
+#: src/index.html
+msgid "Cancel"
+msgstr "取消"
+
+#: src/index.js
+msgid "Cannot read (administrative access required)"
+msgstr "无法读取（需要管理员权限）"
+
+#: src/index.html src/index.js
+msgid "Chain"
+msgstr "链"
+
+#: src/index.js
+msgid "Changing the firewall requires administrative access."
+msgstr "修改防火墙需要管理员权限。"
+
+#: src/index.html src/index.js
+msgid "Checking administrative access for the current session."
+msgstr "正在检查当前会话的管理员访问权限。"
+
+#: src/index.js
+msgid "Checking installed software"
+msgstr "正在检查已安装的软件"
+
+#: src/index.html
+msgid "Close"
+msgstr "关闭"
+
+#: src/index.html src/index.js
+msgid "Confirm"
+msgstr "确认"
+
+#: src/index.html
+msgid "Confirm action"
+msgstr "确认操作"
+
+#: src/index.js
+msgid "Continue"
+msgstr "继续"
+
+#: src/index.html
+msgid "Control fail2ban.service, query a jail, or unban an IP address."
+msgstr "控制 fail2ban.service，或对指定 jail 执行查询与解封。"
+
+#: src/index.js
+msgid "Could not switch to administrative access"
+msgstr "切换为管理员访问时出现问题"
+
+#: src/index.js
+msgid "Count: $0$1"
+msgstr "$0 个$1"
+
+#: src/index.html
+msgid "Current backend"
+msgstr "当前后端"
+
+#: src/index.html
+msgid "Current jail"
+msgstr "当前查看"
+
+#: src/index.js
+msgid "Current jails ($0): $1."
+msgstr "当前共有 $0 个 jail：$1。"
+
+#: src/index.js
+msgid "Currently banned"
+msgstr "当前封禁"
+
+#: src/index.js
+msgid "Currently failed"
+msgstr "当前失败"
+
+#: src/index.html src/index.js
+msgid "Default policy"
+msgstr "默认策略"
+
+#: src/index.js
+msgid "Default policy: $0"
+msgstr "默认策略：$0"
+
+#: src/index.js
+msgid "Default zone"
+msgstr "默认区域"
+
+#: src/index.js
+msgid "Default zone $0 has no configured services, ports or rich rules."
+msgstr "默认区域 $0 没有配置服务、端口或富规则。"
+
+#: src/index.js
+msgid "Default zone: $0$1"
+msgstr "默认区域：$0$1"
+
+#: src/index.js
+msgid "Delete"
+msgstr "删除"
+
+#: src/index.js
+msgid "Delete $0"
+msgstr "删除 $0"
+
+#: src/index.js
+msgid "Delete UFW rule #$0"
+msgstr "UFW 删除规则 #$0"
+
+#: src/index.js
+msgid "Delete firewalld permanent entry $0"
+msgstr "firewalld 删除永久条目 $0"
+
+#: src/index.js
+msgid "Delete firewalld runtime entry $0"
+msgstr "firewalld 删除运行时条目 $0"
+
+#: src/index.js
+msgid "Delete iptables rule from chain $0"
+msgstr "iptables 删除 $0 链规则"
+
+#: src/index.js
+msgid "Delete nftables rule $1 from chain $0"
+msgstr "nftables 删除 $0 链规则 $1"
+
+#: src/index.js
+msgid "Deleting the rule takes effect immediately and cannot be undone.$0"
+msgstr "删除后规则立即失效，且不可撤销。$0"
+
+#: src/index.js
+msgid "Description"
+msgstr "说明"
+
+#: src/index.js
+msgid "Direction"
+msgstr "方向"
+
+#: src/index.html
+msgid "Disable"
+msgstr "禁用"
+
+#: src/index.js
+msgid "Disable UFW"
+msgstr "禁用 UFW"
+
+#: src/index.js
+msgid "Disabled"
+msgstr "已禁用"
+
+#: src/index.js
+msgid "Disabling UFW immediately removes all inbound filtering. The host will no longer block incoming traffic."
+msgstr "禁用后所有入站过滤立即失效，主机将不再拦截入站流量。"
+
+#: src/index.js
+msgid "Docker chains"
+msgstr "Docker 链"
+
+#: src/index.js
+msgid "Docker chains ($0) are managed by Docker and cannot be modified here."
+msgstr "Docker 链（$0）由 Docker 维护，不提供修改入口。"
+
+#: src/index.js
+msgid "Docker chains detected ($0). Docker manages these rules and restores them after a reboot."
+msgstr "检测到 Docker 链（$0），这些规则由 Docker 维护，重启后由 Docker 自行恢复。"
+
+#: src/index.js
+msgid "Downloading $0"
+msgstr "正在下载 $0"
+
+#: src/index.html
+msgid "Enable"
+msgstr "启用"
+
+#: src/index.js
+msgid "Enable UFW"
+msgstr "启用 UFW"
+
+#: src/index.html
+msgid "Enable administrative access"
+msgstr "开启管理员访问"
+
+#: src/index.js
+msgid "Enabled"
+msgstr "已启用"
+
+#: src/index.js
+msgid "Enabling UFW applies the current rules immediately. Make sure the ports required for your management connection are allowed, or you may lose access."
+msgstr "启用后立即应用当前规则。请先确认当前管理连接所需端口已经放行，否则可能失去连接。"
+
+#: src/index.js
+msgid "Entries"
+msgstr "条目"
+
+#: src/index.js
+msgid "Error"
+msgstr "错误"
+
+#: src/index.js
+msgid "Error:"
+msgstr "错误："
+
+#: src/index.js
+msgid "Executing command..."
+msgstr "正在执行命令..."
+
+#: src/index.js
+msgid "Externally managed tables"
+msgstr "外部管理的表"
+
+#: src/index.js
+msgid "Fail2Ban is not installed."
+msgstr "Fail2Ban 未安装。"
+
+#: src/index.js
+msgid "Failed"
+msgstr "失败"
+
+#: src/index.js
+msgid "Failed to refresh status."
+msgstr "状态刷新失败。"
+
+#: src/index.html
+msgid "Firewall"
+msgstr "防火墙"
+
+#: src/index.html
+msgid "Firewall backend"
+msgstr "防火墙后端"
+
+#: src/index.html
+msgid "Firewall rules"
+msgstr "防火墙规则"
+
+#: src/index.js
+msgid "Forwarding"
+msgstr "转发"
+
+#: src/index.html
+msgid "Go"
+msgstr "跳转"
+
+#: src/index.html
+msgid "Go to page"
+msgstr "跳至页"
+
+#: src/index.js
+msgid "Go to page (total: $0)"
+msgstr "跳转到页码，共 $0 页"
+
+#: src/index.js
+msgid "Handle"
+msgstr "句柄"
+
+#: src/index.js
+msgid "Hide details"
+msgstr "收起详情"
+
+#: src/index.js
+msgid "INPUT chain policy: $0. Rules: $1."
+msgstr "INPUT 链策略为 $0，共 $1 条规则。"
+
+#: src/index.html
+msgid "IP address"
+msgstr "IP 地址"
+
+#: src/index.js
+msgid "Inbound traffic is not filtered"
+msgstr "入站未过滤"
+
+#: src/index.js
+msgid "Information:"
+msgstr "提示："
+
+#: src/index.js
+msgid "Input allowed by default"
+msgstr "input 默认放行"
+
+#: src/index.js
+msgid "Input chain default policies: $0. Incoming traffic is allowed by default."
+msgstr "input 链默认策略为 $0，入站流量默认放行。"
+
+#: src/index.js
+msgid "Input denied by default"
+msgstr "input 默认拒绝"
+
+#: src/index.js
+msgid "Insert iptables rule"
+msgstr "插入 iptables 规则"
+
+#: src/index.js
+msgid "Insert iptables rule into $0"
+msgstr "iptables 插入规则到 $0"
+
+#: src/index.js
+msgid "Insert rule"
+msgstr "插入规则"
+
+#: src/index.html src/index.js
+msgid "Install"
+msgstr "安装"
+
+#: src/index.html src/index.js
+msgid "Install Fail2Ban"
+msgstr "安装 Fail2Ban"
+
+#: src/index.html src/index.js
+msgid "Install Fail2Ban to view jail status and manage banned IP addresses."
+msgstr "需要安装 Fail2Ban 才能查看 jail 状态和管理封禁 IP。"
+
+#: src/index.js
+msgid "Install Fail2Ban to view jail status and manage banned IP addresses. Installing software requires administrative access."
+msgstr "需要安装 Fail2Ban 才能查看 jail 状态和管理封禁 IP。安装软件需要管理员权限。"
+
+#: src/index.html src/index.js
+msgid "Install UFW"
+msgstr "安装 UFW"
+
+#: src/index.js
+msgid "Install UFW to manage UFW firewall rules."
+msgstr "需要安装 UFW 才能管理 UFW 防火墙规则。"
+
+#: src/index.html
+msgid "Install UFW to manage this firewall backend."
+msgstr "需要安装 UFW 才能管理该防火墙后端。"
+
+#: src/index.js
+msgid "Install firewalld"
+msgstr "安装 firewalld"
+
+#: src/index.js
+msgid "Install firewalld to view and manage firewall zones."
+msgstr "需要安装 firewalld 才能查看和管理防火墙区域配置。"
+
+#: src/index.js
+msgid "Install iptables"
+msgstr "安装 iptables"
+
+#: src/index.js
+msgid "Install iptables to manage iptables INPUT rules."
+msgstr "需要安装 iptables 才能管理 iptables INPUT 规则。"
+
+#: src/index.js
+msgid "Install nftables"
+msgstr "安装 nftables"
+
+#: src/index.js
+msgid "Install nftables to view and manage nftables rules."
+msgstr "需要安装 nftables 才能查看和管理 nftables 规则。"
+
+#: src/index.html src/index.js
+msgid "Install software"
+msgstr "安装软件"
+
+#: src/index.js
+msgid "Installing $0"
+msgstr "正在安装 $0"
+
+#: src/index.js
+msgid "Installing packages"
+msgstr "正在安装软件包"
+
+#: src/index.js
+msgid "Installing..."
+msgstr "安装中..."
+
+#: src/index.js
+msgid "Interfaces"
+msgstr "接口"
+
+#: src/index.js
+msgid "Invalid port format. Enter a port or range, such as 22, 22:80 or 22-80."
+msgstr "端口格式不正确，请输入 22、22:80 或 22-80。"
+
+#: src/index.js
+msgid "Invalid source format. Enter an IP address or CIDR, or leave it empty."
+msgstr "来源格式不正确，请输入 IP、CIDR 或留空。"
+
+#: src/index.html src/index.js
+msgid "Jail count"
+msgstr "Jail 数量"
+
+#: src/index.html
+msgid "Jail details"
+msgstr "Jail 详情"
+
+#: src/index.html src/index.js
+msgid "Jail list"
+msgstr "Jail 列表"
+
+#: src/index.html
+msgid "Jail name"
+msgstr "jail 名称"
+
+#: src/index.js
+msgid "Jail query failed"
+msgstr "jail 查询失败"
+
+#: src/index.js
+msgid "Jail: $0 failed"
+msgstr "jail: $0 失败"
+
+#: src/index.html
+msgid "Leave empty for any source"
+msgstr "留空表示任意来源"
+
+#: src/index.js
+msgid "Load state"
+msgstr "加载状态"
+
+#: src/index.js
+msgid "Loaded"
+msgstr "已加载"
+
+#: src/index.js
+msgid "Loaded jail $0. Currently banned IP addresses: $1."
+msgstr "已加载 jail $0，当前封禁 $1 个 IP。"
+
+#: src/index.js
+msgid "Loading"
+msgstr "加载中"
+
+#: src/index.html
+msgid "Loading Fail2Ban service status..."
+msgstr "正在加载 Fail2Ban 服务状态..."
+
+#: src/index.js
+msgid "Loading failed"
+msgstr "加载失败"
+
+#: src/index.html
+msgid "Loading firewall status..."
+msgstr "正在加载防火墙状态..."
+
+#: src/index.js
+msgid "Loading jail details..."
+msgstr "正在加载 jail 详情..."
+
+#: src/index.html src/index.js
+msgid "Loading security logs..."
+msgstr "正在加载安全日志..."
+
+#: src/index.html
+msgid "Loading..."
+msgstr "正在加载..."
+
+#: src/index.js
+msgid "Log files"
+msgstr "日志文件"
+
+#: src/index.js
+msgid "Logging"
+msgstr "日志"
+
+#: src/index.js
+msgid "Managed by an external tool"
+msgstr "由外部工具管理"
+
+#: src/index.js
+msgid "Managed by the service"
+msgstr "由服务自身管理"
+
+#: src/index.js
+msgid "Masked"
+msgstr "已屏蔽"
+
+#: src/index.js
+msgid "Masquerading"
+msgstr "伪装"
+
+#: src/index.html
+msgid "Next"
+msgstr "下一页"
+
+#: src/index.js
+msgid "No Fail2Ban overview could be read."
+msgstr "没有解析到 Fail2Ban 总体状态。"
+
+#: src/index.js
+msgid "No Fail2Ban status available."
+msgstr "未拿到 Fail2Ban 状态。"
+
+#: src/index.js
+msgid "No UFW rules."
+msgstr "当前没有 UFW 规则。"
+
+#: src/index.js
+msgid "No banned IP addresses"
+msgstr "当前没有封禁 IP"
+
+#: src/index.js
+msgid "No boot-time loader was detected (netfilter-persistent / iptables.service). Saving the rules file will not make the rules take effect after a reboot."
+msgstr "未检测到开机加载机制（netfilter-persistent / iptables.service），保存规则文件不会在重启后生效。"
+
+#: src/index.js
+msgid "No boot-time loader was detected. Even if the rules file is saved, the rules will not take effect after a reboot."
+msgstr "未检测到开机加载机制，即使保存规则文件，重启后也不会生效。"
+
+#: src/index.js
+msgid "No data available"
+msgstr "暂无数据"
+
+#: src/index.js
+msgid "No default policy could be determined."
+msgstr "未解析到默认策略。"
+
+#: src/index.js
+msgid "No details available."
+msgstr "暂无详情。"
+
+#: src/index.js
+msgid "No enabled jails."
+msgstr "当前没有已启用的 jail。"
+
+#: src/index.js
+msgid "No firewall details could be read."
+msgstr "没有解析到防火墙详情。"
+
+#: src/index.js
+msgid "No input filtering"
+msgstr "无 input 过滤"
+
+#: src/index.js
+msgid "No input hook chain was found. There is no inbound filtering policy at the nftables level."
+msgstr "未发现 input 钩子链，nftables 层面没有入站过滤策略。"
+
+#: src/index.js
+msgid "No input policy"
+msgstr "input 无策略"
+
+#: src/index.js
+msgid "No ip/ip6 filter hook chain policies could be determined."
+msgstr "未解析到 ip/ip6 filter 钩子链策略。"
+
+#: src/index.js
+msgid "No iptables rules."
+msgstr "当前没有 iptables 规则。"
+
+#: src/index.js
+msgid "No jail details could be read."
+msgstr "没有解析到 jail 详情。"
+
+#: src/index.js
+msgid "No jails"
+msgstr "没有 jail"
+
+#: src/index.js
+msgid "No log message."
+msgstr "没有日志消息。"
+
+#: src/index.js
+msgid "No nftables rules."
+msgstr "当前没有 nftables 规则。"
+
+#: src/index.js
+msgid "No persistence mechanism detected"
+msgstr "未检测到持久化机制"
+
+#: src/index.js
+msgid "No persistence mechanism was detected. The rules exist only at runtime."
+msgstr "未检测到持久化机制，规则只存在于运行时。"
+
+#: src/index.js
+msgid "No persistent configuration file found"
+msgstr "未找到持久化文件"
+
+#: src/index.js
+msgid "No persistent configuration file found$0."
+msgstr "尚未找到持久化文件$0。"
+
+#: src/index.js
+msgid "No rule data available."
+msgstr "暂无规则数据。"
+
+#: src/index.js
+msgid "No security logs."
+msgstr "没有安全日志。"
+
+#: src/index.js
+msgid "No software management service is available on this system. Packages cannot be installed from this page."
+msgstr "当前系统没有可用的软件管理服务，无法从此页面安装软件包。"
+
+#: src/index.js
+msgid "None"
+msgstr "无"
+
+#: src/index.html src/index.js
+msgid "None selected"
+msgstr "未选择"
+
+#: src/index.js
+msgid "Not installed"
+msgstr "未安装"
+
+#: src/index.js
+msgid "Not running"
+msgstr "未运行"
+
+#: src/index.js
+msgid "Number"
+msgstr "编号"
+
+#: src/index.html
+msgid "Open a jail from the list or enter its name manually."
+msgstr "可从 jail 列表快速打开，也可以手动输入名称查看。"
+
+#: src/index.html
+msgid "Overview"
+msgstr "概览"
+
+#: src/index.js
+msgid "Package installation failed."
+msgstr "安装软件包失败。"
+
+#: src/index.js
+msgid "PackageKit has disconnected."
+msgstr "PackageKit 已断开连接。"
+
+#: src/index.js
+msgid "Packages to remove:"
+msgstr "将被移除："
+
+#: src/index.js
+msgid "Page $0"
+msgstr "第 $0 页"
+
+#: src/index.js
+msgid "Page $0 of $1"
+msgstr "第 $0 / $1 页"
+
+#: src/index.html
+msgid "Page 1 of 1"
+msgstr "第 1 / 1 页"
+
+#: src/index.html src/index.js
+msgid "Password"
+msgstr "密码"
+
+#: src/index.js
+msgid "Permanent only (not active)"
+msgstr "仅永久（未生效）"
+
+#: src/index.js
+msgid "Permanent only: $0"
+msgstr "$0 个仅永久"
+
+#: src/index.js
+msgid "Permissions"
+msgstr "权限"
+
+#: src/index.js
+msgid "Persistence"
+msgstr "持久化"
+
+#: src/index.js
+msgid "Policy $0"
+msgstr "策略 $0"
+
+#: src/index.html src/index.js
+msgid "Port"
+msgstr "端口"
+
+#: src/index.html
+msgid "Previous"
+msgstr "上一页"
+
+#: src/index.html src/index.js
+msgid "Protocol"
+msgstr "协议"
+
+#: src/index.html
+msgid "Read-only mode"
+msgstr "只读模式"
+
+#: src/index.js
+msgid "Reading rules requires administrative access."
+msgstr "读取规则需要管理员权限。"
+
+#: src/index.html
+msgid "Refresh"
+msgstr "刷新"
+
+#: src/index.js
+msgid "Refresh failed"
+msgstr "刷新失败"
+
+#: src/index.js
+msgid "Refresh the status and select a chain for the rule first."
+msgstr "请先刷新状态并选择规则所属的链。"
+
+#: src/index.js
+msgid "Refreshing Fail2Ban status..."
+msgstr "正在刷新 Fail2Ban 状态..."
+
+#: src/index.js
+msgid "Refreshing firewall status..."
+msgstr "正在刷新防火墙状态..."
+
+#: src/index.html
+msgid "Reload"
+msgstr "重新加载"
+
+#: src/index.js
+msgid "Reload Fail2Ban"
+msgstr "重新加载 Fail2Ban"
+
+#: src/index.js
+msgid "Reload UFW"
+msgstr "UFW 重新加载"
+
+#: src/index.html
+msgid "Reload configuration"
+msgstr "重新加载配置"
+
+#: src/index.js
+msgid "Reload firewalld"
+msgstr "firewalld 重新加载"
+
+#: src/index.js
+msgid "Removing $0"
+msgstr "正在移除 $0"
+
+#: src/index.js
+msgid "Restart Fail2Ban"
+msgstr "重启 Fail2Ban"
+
+#: src/index.html
+msgid "Restart service"
+msgstr "重启服务"
+
+#: src/index.js
+msgid "Rich rule"
+msgstr "富规则"
+
+#: src/index.js
+msgid "Rule count"
+msgstr "规则数"
+
+#: src/index.html src/index.js
+msgid "Rules"
+msgstr "规则"
+
+#: src/index.js
+msgid "Rules found: $0. All belong to externally managed tables$1."
+msgstr "解析到 $0 条规则，全部属于外部管理的表$1。"
+
+#: src/index.js
+msgid "Running"
+msgstr "运行中"
+
+#: src/index.js
+msgid "Running..."
+msgstr "执行中..."
+
+#: src/index.js
+msgid "Running...\n\n$0"
+msgstr "执行中...\n\n$0"
+
+#: src/index.js
+msgid "Runtime and permanent"
+msgstr "运行时 + 永久"
+
+#: src/index.js
+msgid "Runtime only"
+msgstr "仅运行时"
+
+#: src/index.js
+msgid "Runtime only: $0"
+msgstr "$0 个仅运行时"
+
+#: src/index.js
+msgid "Runtime rules differ from the saved file ($0)."
+msgstr "运行时规则与已保存文件不一致（$0）。"
+
+#: src/index.js
+msgid "Runtime rules have not been saved."
+msgstr "运行时规则尚未保存。"
+
+#: src/index.js
+msgid "Runtime rules not saved"
+msgstr "运行时规则未保存"
+
+#: src/index.js
+msgid "Save firewalld permanent configuration"
+msgstr "firewalld 写入永久配置"
+
+#: src/index.js
+msgid "Save iptables rules"
+msgstr "保存 iptables 规则"
+
+#: src/index.js
+msgid "Save iptables rules to $0"
+msgstr "保存 iptables 规则到 $0"
+
+#: src/index.js
+msgid "Save nftables rules to $0"
+msgstr "保存 nftables 规则到 $0"
+
+#: src/index.html
+msgid "Save rules"
+msgstr "保存规则"
+
+#: src/index.js
+msgid "Save the current rules to the persistent configuration file and enable nftables.service at boot."
+msgstr "把当前规则写入持久化文件，并确保 nftables.service 开机启用。"
+
+#: src/index.js
+msgid "Save the current runtime rules to the persistent configuration file so they remain active after a reboot.$0"
+msgstr "把当前运行时规则写入持久化文件，使其在重启后仍然生效。$0"
+
+#: src/index.js
+msgid "Saved"
+msgstr "已持久化"
+
+#: src/index.js
+msgid "Saving the nftables configuration will not make it take effect after a reboot. iptables/Docker restores its own rules."
+msgstr "保存 nftables 配置不会在重启后生效，规则由 iptables/Docker 自行恢复。"
+
+#: src/index.html src/manifest.json
+msgid "Security"
+msgstr "安全"
+
+#: src/index.html
+msgid "Security logs"
+msgstr "安全日志"
+
+#: src/index.html
+msgid "Security management for Cockpit"
+msgstr "Cockpit 安全管理插件"
+
+#: src/index.js
+msgid "Select a chain for the rule first."
+msgstr "请先选择规则所属的链。"
+
+#: src/index.js
+msgid "Select a jail from the list or enter its name to view its status."
+msgstr "可从 jail 列表快速打开，也可以手动输入名称查看。"
+
+#: src/index.js
+msgid "Service"
+msgstr "服务"
+
+#: src/index.html
+msgid "Service and actions"
+msgstr "服务与操作"
+
+#: src/index.html src/index.js
+msgid "Service status"
+msgstr "服务状态"
+
+#: src/index.js
+msgid "Show details"
+msgstr "显示详情"
+
+#: src/index.js
+msgid "Source"
+msgstr "来源"
+
+#: src/index.html
+msgid "Source IP/CIDR"
+msgstr "来源 IP/CIDR"
+
+#: src/index.js
+msgid "Start Fail2Ban"
+msgstr "启动 Fail2Ban"
+
+#: src/index.html
+msgid "Start service"
+msgstr "启动服务"
+
+#: src/index.js
+msgid "Status"
+msgstr "状态"
+
+#: src/index.js
+msgid "Stop Fail2Ban"
+msgstr "停止 Fail2Ban"
+
+#: src/index.html
+msgid "Stop service"
+msgstr "停止服务"
+
+#: src/index.js
+msgid "Substate"
+msgstr "子状态"
+
+#: src/index.js
+msgid "Success:"
+msgstr "成功提示："
+
+#: src/index.html src/index.js
+msgid "Switch to administrative access"
+msgstr "切换到管理员访问"
+
+#: src/index.js
+msgid "Tables not declared in $0 ($1) cannot be modified here."
+msgstr "未在 $0 中声明的表（$1）不提供修改入口。"
+
+#: src/index.js
+msgid "Target"
+msgstr "目标"
+
+#: src/index.js
+msgid "The Fail2Ban socket requires administrative access. This session can only view the service status."
+msgstr "Fail2Ban 套接字需要管理员权限，当前会话只能看到服务状态。"
+
+#: src/index.js
+msgid "The INPUT chain has no rules. All incoming traffic is allowed."
+msgstr "INPUT 链没有任何规则，入站流量全部放行。"
+
+#: src/index.js
+msgid "The command completed without additional output."
+msgstr "命令执行完成，没有额外输出。"
+
+#: src/index.js
+msgid "The command failed and its error could not be read."
+msgstr "命令执行失败，且无法解析错误对象。"
+
+#: src/index.js
+msgid "The command failed."
+msgstr "命令执行失败。"
+
+#: src/index.js
+msgid "The command or component was not found. Check that it is installed on the target host."
+msgstr "命令或对应组件不存在，请先确认目标主机已安装。"
+
+#: src/index.js
+msgid "The current jail is no longer in the list. Select another jail."
+msgstr "当前 jail 已不在总列表中，请重新选择。"
+
+#: src/index.js
+msgid "The host currently has no inbound filtering."
+msgstr "主机当前没有入站过滤。"
+
+#: src/index.js
+msgid "The jail and IP address must not be empty."
+msgstr "jail 和 IP 都不能为空。"
+
+#: src/index.js
+msgid "The jail name must not be empty."
+msgstr "jail 名称不能为空。"
+
+#: src/index.js
+msgid "The jail query failed."
+msgstr "jail 查询失败。"
+
+#: src/index.js
+msgid "The rule is appended to the selected chain and takes effect immediately. Use “Save rules” to keep it after a reboot."
+msgstr "规则追加到所选链的末尾并立即生效；如需重启后保留，请使用“保存规则”。"
+
+#: src/index.js
+msgid "The rule is inserted at the top of the selected chain and takes effect immediately. Use “Save rules” to keep it after a reboot."
+msgstr "规则插入到所选链的顶部并立即生效；如需重启后保留，请使用“保存规则”。"
+
+#: src/index.js
+msgid "The system software management service is unavailable."
+msgstr "无法使用系统软件管理服务。"
+
+#: src/index.js
+msgid "This command requires root privileges."
+msgstr "当前命令需要 root 权限。"
+
+#: src/index.html
+msgid "This session does not have administrative access. You can only view status information."
+msgstr "当前会话没有管理员权限，只能查看状态。"
+
+#: src/index.js
+msgid "This session has read-only access. Enable administrative access before changing the firewall or Fail2Ban, or installing software."
+msgstr "当前会话没有管理员权限，只能查看状态；修改防火墙、Fail2Ban 或安装软件前请先开启管理员访问。"
+
+#: src/index.js
+msgid "This session has read-only access.$0"
+msgstr "当前会话没有管理员权限，只能查看状态。$0"
+
+#: src/index.js
+msgid "This system does not support enabling administrative access from this page."
+msgstr "当前环境不支持从此页面直接开启管理员权限。"
+
+#: src/index.js
+msgid "This system does not support installing additional packages into an immutable /usr."
+msgstr "当前系统不支持在不可变的 /usr 上安装附加软件包。"
+
+#: src/index.js
+msgid "Total banned"
+msgstr "累计封禁"
+
+#: src/index.js
+msgid "Total failed"
+msgstr "累计失败"
+
+#: src/index.js
+msgid "Total size: $0"
+msgstr "总大小：$0"
+
+#: src/index.js
+msgid "Type"
+msgstr "类型"
+
+#: src/index.js
+msgid "UFW is enabled. Rules found: $0."
+msgstr "UFW 已启用，解析到 $0 条规则。"
+
+#: src/index.js
+msgid "UFW is not enabled."
+msgstr "UFW 当前未启用。"
+
+#: src/index.js
+msgid "UFW is not enabled. No rules to display."
+msgstr "UFW 未启用，暂无规则可显示。"
+
+#: src/index.js
+msgid "Unable to determine"
+msgstr "无法确认"
+
+#: src/index.js
+msgid "Unable to determine whether the rules are saved."
+msgstr "无法确认规则是否已持久化。"
+
+#: src/index.js
+msgid "Unable to read the persistent configuration file$0. Administrative access is required to verify it."
+msgstr "无法读取持久化文件$0，需要管理员权限才能确认。"
+
+#: src/index.js
+msgid "Unable to read the rule list."
+msgstr "无法读取规则列表。"
+
+#: src/index.html
+msgid "Unban"
+msgstr "执行解封"
+
+#: src/index.js
+msgid "Unban IP address in Fail2Ban"
+msgstr "Fail2Ban 解封 IP"
+
+#: src/index.js
+msgid "Unban failed"
+msgstr "解封失败"
+
+#: src/index.js
+msgid "Undefined"
+msgstr "未定义"
+
+#: src/index.js
+msgid "Unknown"
+msgstr "未知"
+
+#: src/index.js
+msgid "Update the runtime and permanent configurations of the default zone. Specifying a source IP creates an accept/drop rich rule."
+msgstr "写入默认区域的运行时与永久配置；填写来源 IP 时生成 accept/drop 富规则。"
+
+#: src/index.html
+msgid "View all logs"
+msgstr "查看全部日志"
+
+#: src/index.html
+msgid "View and manage the firewall and Fail2Ban in one place."
+msgstr "集中查看和管理防火墙与 Fail2Ban。"
+
+#: src/index.html
+msgid "View jail status"
+msgstr "查看 jail 状态"
+
+#: src/index.js
+msgid "Waiting for other software management operations to finish"
+msgstr "正在等待其他软件管理操作完成"
+
+#: src/index.html
+msgid "Waiting for status data..."
+msgstr "等待状态数据..."
+
+#: src/index.html src/index.js
+msgid "Warning:"
+msgstr "警告："
+
+#: src/index.js
+msgid "firewalld is not running. Default zone: $0. Permanent configuration entries: $1."
+msgstr "firewalld 未运行，默认区域 $0，显示永久配置共 $1 个条目。"
+
+#: src/index.js
+msgid "firewalld is running. Default zone: $0. Entries: $1$2."
+msgstr "firewalld 运行中，默认区域 $0，共 $1 个条目$2。"
+
+#: src/index.js
+msgid "firewalld persists only the --permanent configuration. “Runtime only” entries are lost after a reload or reboot; “Permanent only” entries are not yet active."
+msgstr "firewalld 只持久化 --permanent 配置；“仅运行时”条目会在重新加载或重启后丢失，“仅永久”条目尚未生效。"
+
+#: src/index.js
+msgid "iptables rule in chain $0"
+msgstr "iptables $0 链规则"
+
+#: src/index.js
+msgid "nftables configuration"
+msgstr "nftables 配置"
+
+#: src/index.js
+msgid "nftables rule in chain $0 (handle $1)"
+msgstr "nftables $0 链规则（句柄 $1）"
+
+#: src/index.js
+msgid "nftables rules found: $0$1."
+msgstr "共解析到 $0 条 nftables 规则$1。"
+
+#: src/index.js
+msgid "nftables.service is not enabled, so nftables does not load this host's firewall. Use the iptables backend to change rules, or enable nftables.service first."
+msgstr "nftables.service 未启用，本机防火墙不由 nftables 加载；修改规则请使用 iptables 后端，或先启用 nftables.service。"
+
+#: src/index.js
+msgid "unknown file"
+msgstr "未知文件"

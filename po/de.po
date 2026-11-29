@@ -1,5 +1,4 @@
 # cockpit-security German translations
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: cockpit-security 1.0\n"
@@ -14,8 +13,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1\n"
 
-#: src/manifest.json:0 org.cockpit_project.cockpit_security.metainfo.xml:5
-msgid "安全"
+#: src/manifest.json src/index.html
+msgid "Security"
 msgstr "Sicherheit"
 
 #: org.cockpit_project.cockpit_security.metainfo.xml:6

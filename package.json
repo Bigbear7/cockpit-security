@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "@patternfly/patternfly": "6.1.0"
+  },
+  "devDependencies": {
+    "gettext-parser": "7.0.1"
   }
 }

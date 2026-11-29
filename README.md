@@ -8,9 +8,9 @@ This project follows the starter-kit layout, but keeps the repository root as th
 - the build output goes to `dist/`
 - the installed Cockpit package is the built `dist/` directory
 
-The current UI adds a new “安全” entry in Cockpit with two areas:
+The UI adds a localized “Security” entry in Cockpit with two areas:
 
-- 防火墙
+- Firewall
   - UFW
   - iptables
 - Fail2Ban
@@ -136,7 +136,7 @@ The repository is organized like this:
   - read-only commands run with `superuser: "try"`, so an unprivileged session
     still sees everything the host lets it see
   - the page is never hidden behind an admin gate; mutating controls are hidden
-    and a banner offers "开启管理员访问"
+    and a banner offers "Enable administrative access"
 
 # Backend abstraction
 
@@ -157,6 +157,23 @@ driver:
 
 Adding another firewall manager means adding one object to `FIREWALL_BACKENDS`.
 
+# Translations
+
+English is the source language. Cockpit selects translations using its display language, with English as the fallback for untranslated messages. The package includes Simplified Chinese and the existing partial German catalog.
+
+Translation sources are standard gettext PO files in po/. The build compiles each catalog into page and menu catalogs in dist/. The page loads the virtual po.js resource provided by Cockpit; the separate po.manifest.<locale>.js catalog translates the surrounding Cockpit navigation.
+
+Install the build dependencies and rebuild after applying source changes:
+
+    npm ci --include=dev
+    make build
+
+The development link continues to point at dist/. Reload the complete Cockpit page to load the rebuilt application and navigation label. Select English or Simplified Chinese in Cockpit to check both languages. An untranslated language uses English source text.
+
+For new translations, add po/<locale>.po with matching Language and valid Plural-Forms headers. Fuzzy and empty entries fall back to English. Keep placeholders such as $0 and $1 in translated messages. Wrap JavaScript messages with cockpit.gettext and insert variable values with cockpit.format after translation. Mark HTML text or attributes with translate; text translation belongs on leaf elements so nested icons and markup are preserved.
+
+Watch mode rebuilds after changes in src/ or po/.
+
 # Notes
 
 - Write operations are executed through `cockpit.spawn()` with
@@ -174,7 +191,7 @@ Adding another firewall manager means adding one object to `FIREWALL_BACKENDS`.
   iptables view.
 - An `INPUT` policy of `ACCEPT` with no `INPUT` rules is reported as "no inbound
   filtering" instead of a healthy firewall.
-- This repository currently ships a lightweight build chain. It does not yet reintroduce the full starter-kit packaging, translation, and CI stack.
+- This repository currently ships a lightweight build chain. Translation catalogs are compiled during the build; the full starter-kit packaging and CI stack is not included.
 - The current build uses `npm` only to vendor frontend assets such as PatternFly into the plugin package; the UI code itself is still plain HTML/CSS/JS.
 
 # Further reading
