@@ -1326,3 +1326,19 @@ msgstr "入站默认策略：IPv4 $0、IPv6 $1。其他规则仍可能过滤流�
 #: src/index.js
 msgid "Input defaults: IPv4 $0, IPv6 $1"
 msgstr "入站默认策略：IPv4 $0、IPv6 $1"
+
+#: src/index.js
+msgid "nftables.service is disabled. Other services may load these rules at boot; restart persistence has not been verified. This view stays read-only."
+msgstr "nftables.service 已禁用。其他服务可能在启动时加载这些规则；尚未验证重启后的持久性。此视图仍为只读。"
+
+#: src/index.js
+msgid "Some rules are managed by another tool; do not save or overwrite its rules through nftables."
+msgstr "部分规则由其他工具管理；不要通过 nftables 保存或覆盖这些规则。"
+
+#: src/index.js
+msgid "Rules found: $0. This view is read-only$1."
+msgstr "发现 $0 条规则。此视图为只读$1。"
+
+#: src/index.js
+msgid "nftables.service is disabled; another service may restore these rules at boot. Persistence is not verified here."
+msgstr "nftables.service 已禁用；其他服务可能在启动时恢复这些规则。此处尚未验证持久性。"

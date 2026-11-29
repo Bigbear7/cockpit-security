@@ -3060,6 +3060,20 @@ function assessNftablesInputPolicy(hookChains) {
     return { chains, ipv4, ipv6, bothDefaultDrop: ipv4 === "drop" && ipv6 === "drop" };
 }
 
+
+// An inactive /etc/nftables.conf is not evidence that the whole live ruleset
+// is non-persistent. Another systemd service (or other manager) may load it.
+// Keep such tables read-only; only qualify the status shown by this module.
+function nftablesPersistenceForDisplay(persist) {
+    if (persist?.loadedAtBoot !== false)
+        return persist;
+    return {
+        ...persist,
+        state: "unknown",
+        file: "",
+    };
+}
+
 function parseNftablesRuleset(output, persist) {
     const chains = [];
     const rules = [];
@@ -3153,6 +3167,7 @@ function parseNftablesRuleset(output, persist) {
     // Docker) the live ruleset belongs to iptables, and writing through nft
     // would silently edit another tool's state.
     const serviceManaged = persist?.loadedAtBoot === true;
+    const persistenceView = nftablesPersistenceForDisplay(persist);
     const declaredTables = persist?.declaredTables || [];
     const isDeclared = chain => declaredTables.includes(`${chain.family} ${chain.table}`);
     // A host running nftables.service owns exactly the tables its configuration
@@ -3178,19 +3193,19 @@ function parseNftablesRuleset(output, persist) {
     if (foreignNames.length)
         notices.push(cockpit.format(_("$0 is managed by $1 (usually Docker) and is not modified or saved through nftables."), foreignNames.join(", "), foreignTables.values().next().value));
     if (!serviceManaged)
-        notices.push(_("nftables.service is not enabled, so nftables does not load this host's firewall. Use the iptables backend to change rules, or enable nftables.service first."));
+        notices.push(_("nftables.service is disabled. Other services may load these rules at boot; restart persistence has not been verified. This view stays read-only."));
     else if (chains.some(chain => !chain.foreign && !isDeclared(chain)))
         notices.push(cockpit.format(_("Tables not declared in $0 ($1) cannot be modified here."), persist.file || _("nftables configuration"), [...new Set(chains.filter(chain => !chain.foreign && !isDeclared(chain)).map(chain => `${chain.family} ${chain.table}`))].join(", ")));
     if (persist?.flushesEverything && (foreignNames.length || chains.length))
         notices.push(cockpit.format(_("$0 contains “flush ruleset”. Starting nftables.service will remove all current rules, including iptables/Docker rules."), persist.file || _("nftables configuration")));
     if (dockerChains.length)
         notices.push(cockpit.format(_("Docker chains ($0) are managed by Docker and cannot be modified here."), dockerChains.join(", ")));
-    if (unpersisted && (foreignNames.length || !serviceManaged))
-        notices.push(_("Saving the nftables configuration will not make it take effect after a reboot. iptables/Docker restores its own rules."));
+    if (unpersisted && serviceManaged && foreignNames.length)
+        notices.push(_("Some rules are managed by another tool; do not save or overwrite its rules through nftables."));
 
     return {
         summary: readOnly
-            ? cockpit.format(_("Rules found: $0. All belong to externally managed tables$1."), rules.length, foreignNames.length ? cockpit.format(_(" ($0)"), foreignNames.join(", ")) : "")
+            ? cockpit.format(_("Rules found: $0. This view is read-only$1."), rules.length, foreignNames.length ? cockpit.format(_(" ($0)"), foreignNames.join(", ")) : "")
             : cockpit.format(_("nftables rules found: $0$1."), rules.length, unpersisted ? _("; runtime rules have not been saved") : ""),
         statusLabel: cockpit.format(_("Input defaults: IPv4 $0, IPv6 $1"), inputPolicy.ipv4.toUpperCase(), inputPolicy.ipv6.toUpperCase()),
         tone: inputPolicy.bothDefaultDrop ? "success" : "warning",
@@ -3201,7 +3216,7 @@ function parseNftablesRuleset(output, persist) {
             [_("Chain"), chains.map(chain => `${chain.family} ${chain.table}/${chain.name}${chain.hook ? cockpit.format(_(" ($0)"), chain.hook) : ""}${chain.foreign ? _(" [externally managed]") : ""}`).join(", ") || _("None")],
             [_("Default policy"), policySummary],
             foreignNames.length ? [_("Externally managed tables"), foreignNames.join(", ")] : null,
-            persistDetail(persist),
+            persistDetail(persistenceView),
         ].filter(Boolean),
         notices,
         readOnly,
@@ -3225,7 +3240,7 @@ function parseNftablesRuleset(output, persist) {
             value: `${chain.family} ${chain.table}/${chain.name}`,
             label: `${chain.family} ${chain.table}/${chain.name}${chain.hook ? cockpit.format(_(" (hook $0)"), chain.hook) : ""}`,
         })),
-        persist: foreignNames.length ? { ...(persist || {}), blocked: true, blockedReason: cockpit.format(_("$0 is managed by an external tool. Saving would include rules that do not belong to nftables."), foreignNames.join(", ")) } : persist,
+        persist: foreignNames.length ? { ...(persistenceView || {}), blocked: true, blockedReason: cockpit.format(_("$0 is managed by an external tool. Saving would include rules that do not belong to nftables."), foreignNames.join(", ")) } : persistenceView,
     };
 }
 
@@ -3534,8 +3549,12 @@ function renderFirewallPersistState() {
             unknown: _("Unable to determine whether the rules are saved."),
         };
         lines.push(messages[state_] || messages.unknown);
-        if (persist.loadedAtBoot === false)
-            lines.push(_("No boot-time loader was detected. Even if the rules file is saved, the rules will not take effect after a reboot."));
+        if (persist.loadedAtBoot === false) {
+            if (persist.mechanism === "nftables.service")
+                lines.push(_("nftables.service is disabled; another service may restore these rules at boot. Persistence is not verified here."));
+            else
+                lines.push(_("No boot-time loader was detected. Even if the rules file is saved, the rules will not take effect after a reboot."));
+        }
     }
 
     lines.push(...(state.firewallNotices || []));
