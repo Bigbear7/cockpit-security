@@ -1328,10 +1328,6 @@ msgid "Input defaults: IPv4 $0, IPv6 $1"
 msgstr "入站默认策略：IPv4 $0、IPv6 $1"
 
 #: src/index.js
-msgid "nftables.service is disabled. Other services may load these rules at boot; restart persistence has not been verified. This view stays read-only."
-msgstr "nftables.service 已禁用。其他服务可能在启动时加载这些规则；尚未验证重启后的持久性。此视图仍为只读。"
-
-#: src/index.js
 msgid "Some rules are managed by another tool; do not save or overwrite its rules through nftables."
 msgstr "部分规则由其他工具管理；不要通过 nftables 保存或覆盖这些规则。"
 
@@ -1340,5 +1336,53 @@ msgid "Rules found: $0. This view is read-only$1."
 msgstr "发现 $0 条规则。此视图为只读$1。"
 
 #: src/index.js
-msgid "nftables.service is disabled; another service may restore these rules at boot. Persistence is not verified here."
-msgstr "nftables.service 已禁用；其他服务可能在启动时恢复这些规则。此处尚未验证持久性。"
+msgid "Standard loader"
+msgstr "标准加载服务"
+
+#: src/index.js
+msgid "nftables.service ($0)"
+msgstr "nftables.service（$0）"
+
+#: src/index.js
+msgid "Detected alternative loaders"
+msgstr "检测到的其他加载服务"
+
+#: src/index.js
+msgid "ExecStart uses nft -f"
+msgstr "ExecStart 使用 nft -f"
+
+#: src/index.js
+msgid "Possible loader ($0)"
+msgstr "可能的加载程序（$0）"
+
+#: src/index.js
+msgid "$0 ($1) — $2"
+msgstr "$0（$1）— $2"
+
+#: src/index.js
+msgid "Service inspection incomplete"
+msgstr "服务检查未完成"
+
+#: src/index.js
+msgid "Standard service state unknown"
+msgstr "标准服务状态未知"
+
+#: src/index.js
+msgid "No matching service found"
+msgstr "未找到匹配的服务"
+
+#: src/index.js
+msgid "Configured for boot"
+msgstr "已配置为开机启动"
+
+#: src/index.js
+msgid "No persistently enabled loader identified"
+msgstr "未找到已持久启用的加载服务"
+
+#: src/index.js
+msgid "Verified after reboot"
+msgstr "重启后验证"
+
+#: src/index.js
+msgid "Not verified"
+msgstr "尚未验证"

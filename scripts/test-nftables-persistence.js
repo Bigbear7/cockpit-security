@@ -59,13 +59,13 @@ test("unsafe instruction to enable nftables.service is removed from warnings", (
         ?.split("function describeNftablesPolicy(policy) {")[0];
     assert.ok(nftParser);
     assert.doesNotMatch(nftParser, /Use the iptables backend to change rules, or enable nftables\.service first/);
-    assert.match(nftParser, /restart persistence has not been verified/);
+    assert.match(nftParser, /nftablesLoaderDetails\(persist\)/);
 });
 test("new strings are present in simplified Chinese catalog", () => {
     const po = fs.readFileSync("po/zh_CN.po", "utf8");
     for (const msg of [
         'Rules found: $0. This view is read-only$1.',
-        'nftables.service is disabled; another service may restore these rules at boot. Persistence is not verified here.',
+        'Verified after reboot',
         'Some rules are managed by another tool; do not save or overwrite its rules through nftables.'
     ]) assert.ok(po.includes(`msgid "${msg}"`), msg);
 });

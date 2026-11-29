@@ -2420,6 +2420,7 @@ const FIREWALL_BACKEND_STORAGE_KEY = "cockpit-security:firewall-backend";
 
 const FIREWALL_CONTEXT = {
     read: captureRead,
+    readUnit: captureUnprivileged,
     tool: getToolCommand,
 };
 
@@ -3192,9 +3193,7 @@ function parseNftablesRuleset(output, persist) {
         notices.push(cockpit.format(_("Input default policies: IPv4 $0, IPv6 $1. Other rules may still filter traffic."), inputPolicy.ipv4.toUpperCase(), inputPolicy.ipv6.toUpperCase()));
     if (foreignNames.length)
         notices.push(cockpit.format(_("$0 is managed by $1 (usually Docker) and is not modified or saved through nftables."), foreignNames.join(", "), foreignTables.values().next().value));
-    if (!serviceManaged)
-        notices.push(_("nftables.service is disabled. Other services may load these rules at boot; restart persistence has not been verified. This view stays read-only."));
-    else if (chains.some(chain => !chain.foreign && !isDeclared(chain)))
+    if (serviceManaged && chains.some(chain => !chain.foreign && !isDeclared(chain)))
         notices.push(cockpit.format(_("Tables not declared in $0 ($1) cannot be modified here."), persist.file || _("nftables configuration"), [...new Set(chains.filter(chain => !chain.foreign && !isDeclared(chain)).map(chain => `${chain.family} ${chain.table}`))].join(", ")));
     if (persist?.flushesEverything && (foreignNames.length || chains.length))
         notices.push(cockpit.format(_("$0 contains “flush ruleset”. Starting nftables.service will remove all current rules, including iptables/Docker rules."), persist.file || _("nftables configuration")));
@@ -3216,7 +3215,8 @@ function parseNftablesRuleset(output, persist) {
             [_("Chain"), chains.map(chain => `${chain.family} ${chain.table}/${chain.name}${chain.hook ? cockpit.format(_(" ($0)"), chain.hook) : ""}${chain.foreign ? _(" [externally managed]") : ""}`).join(", ") || _("None")],
             [_("Default policy"), policySummary],
             foreignNames.length ? [_("Externally managed tables"), foreignNames.join(", ")] : null,
-            persistDetail(persistenceView),
+            persist?.loadedAtBoot ? persistDetail(persistenceView) : null,
+            ...nftablesLoaderDetails(persist),
         ].filter(Boolean),
         notices,
         readOnly,
@@ -3278,6 +3278,104 @@ function chainSortKey(chain) {
     return 3;
 }
 
+// Check installed, concrete service units, including inactive one-shot loaders.
+// ExecStart is inspected as data. A wrapper name is only a hint about its job.
+function loaderEvidence(execStart) {
+    let wrapper = "";
+    for (const match of execStart.matchAll(/\{ path=([^;]+?) ; argv\[\]=(.+?) ; ignore_errors=/g)) {
+        const executable = match[1].split("/").pop();
+        if (executable === "nft" && /^\S+\s+(?:-f\s+|--file(?:=|\s+))[^\s;]+$/.test(match[2]))
+            return _("ExecStart uses nft -f");
+        const parts = executable.toLowerCase().replace(/\.sh$/, "").split(/[-_.]/);
+        if (parts.some(word => ["nft", "nftables", "firewall"].includes(word)) &&
+            parts.some(word => ["load", "loader", "restore", "apply"].includes(word)))
+            wrapper = executable;
+    }
+    return wrapper ? cockpit.format(_("Possible loader ($0)"), wrapper) : "";
+}
+
+async function discoverNftablesLoaders(readUnit) {
+    const list = await readUnit(["systemctl", "list-unit-files", "--type=service", "--no-legend", "--no-pager", "--full"]);
+    const units = new Map();
+    if (!list.ok)
+        return { units, complete: false };
+
+    const names = [];
+    for (const line of list.output.split("\n")) {
+        const [name, fileState] = line.trim().split(/\s+/);
+        if (/^[\w:@.\\-]+\.service$/.test(name) && !name.endsWith("@.service") &&
+            name !== "nftables.service" && fileState !== "alias")
+            names.push(name);
+    }
+    let complete = true;
+    for (let i = 0; i < names.length; i += 64) {
+        const batch = names.slice(i, i + 64);
+        const result = await readUnit(["systemctl", "show", "--no-pager", "--all",
+            "--property=Id,LoadState,ExecStart,UnitFileState", "--", ...batch]);
+        if (!result.ok) {
+            complete = false;
+            continue;
+        }
+        const seen = new Set();
+        for (const block of result.output.split(/\n\s*\n/)) {
+            const { Id, LoadState, ExecStart, UnitFileState } = parseSystemdShow(block);
+            seen.add(Id);
+            if (!Id || Id === "nftables.service" || LoadState === "masked")
+                continue;
+            if (LoadState !== "loaded") {
+                complete = false;
+                continue;
+            }
+            const evidence = loaderEvidence(ExecStart || "");
+            if (evidence) {
+                units.set(Id, { evidence, fileState: UnitFileState });
+                if (!UnitFileState)
+                    complete = false;
+            }
+        }
+        if (batch.some(name => !seen.has(name)))
+            complete = false;
+    }
+    return { units, complete };
+}
+
+// The rest of the page refreshes every 15 seconds. Unit metadata changes less often.
+let loaderDiscoveryCache;
+function cachedLoaderDiscovery(readUnit) {
+    if (!loaderDiscoveryCache || Date.now() >= loaderDiscoveryCache.expires) {
+        loaderDiscoveryCache = {
+            expires: Date.now() + 60000,
+            result: discoverNftablesLoaders(readUnit),
+        };
+    }
+    return loaderDiscoveryCache.result;
+}
+
+function nftablesLoaderDetails(persist) {
+    const discovery = persist?.discovery;
+    const detected = [];
+    const enabled = [];
+    if (persist?.loadedAtBoot)
+        enabled.push("nftables.service");
+    for (const [name, unit] of discovery?.units || []) {
+        detected.push(cockpit.format(_("$0 ($1) — $2"), name, unit.fileState || _("Unknown"), unit.evidence));
+        if (unit.fileState === "enabled")
+            enabled.push(name);
+    }
+    if (!discovery?.complete) {
+        detected.push(_("Service inspection incomplete"));
+        enabled.push(_("Service inspection incomplete"));
+    } else if (!persist?.boot) {
+        enabled.push(_("Standard service state unknown"));
+    }
+    return [
+        [_("Standard loader"), cockpit.format(_("nftables.service ($0)"), persist?.boot || _("Unknown"))],
+        [_("Detected alternative loaders"), detected.join(", ") || _("No matching service found")],
+        [_("Configured for boot"), enabled.join(", ") || _("No persistently enabled loader identified")],
+        [_("Verified after reboot"), _("Not verified")],
+    ];
+}
+
 async function readNftablesPersistence(ctx) {
     const script = [
         "file=/etc/nftables.conf",
@@ -3294,7 +3392,7 @@ async function readNftablesPersistence(ctx) {
         "  elif [ \"$current\" = \"$saved\" ]; then printf 'SAVE=saved\\n';",
         "  else printf 'SAVE=pending\\n'; fi",
         "fi",
-        "if systemctl is-enabled nftables.service >/dev/null 2>&1; then printf 'BOOT=enabled\\n'; else printf 'BOOT=disabled\\n'; fi",
+        "boot=$(systemctl is-enabled nftables.service 2>/dev/null); printf 'BOOT=%s\\n' \"$boot\"",
         "if [ -r \"$file\" ]; then",
         "  grep -qE '^[[:space:]]*flush[[:space:]]+ruleset' \"$file\" && printf 'FLUSH=ruleset\\n' || printf 'FLUSH=none\\n';",
         "  declared=$(grep -oE '^[[:space:]]*table[[:space:]]+[A-Za-z0-9_]+[[:space:]]+[A-Za-z0-9_-]+' \"$file\" 2>/dev/null | awk '{print $2\" \"$3}' | sort -u | tr '\\n' ',');",
@@ -3302,8 +3400,12 @@ async function readNftablesPersistence(ctx) {
         "fi",
     ].join("\n");
 
-    const result = await ctx.read(["sh", "-c", script]);
-    return parsePersistenceReport(result.ok ? result.output : "", { mechanism: "nftables.service", file: "/etc/nftables.conf" });
+    const [result, discovery] = await Promise.all([
+        ctx.read(["sh", "-c", script]),
+        cachedLoaderDiscovery(ctx.readUnit),
+    ]);
+    const persist = parsePersistenceReport(result.ok ? result.output : "", { mechanism: "nftables.service", file: "/etc/nftables.conf" });
+    return { ...persist, discovery };
 }
 
 function parseFirewalldListAll(output) {
@@ -3540,7 +3642,8 @@ function renderFirewallPersistState() {
 
     if (persist?.blocked && persist.blockedReason)
         lines.push(persist.blockedReason);
-    else if (persist && state_ !== "saved" && state_ !== "managed") {
+    else if (persist && !(persist.mechanism === "nftables.service" && !persist.loadedAtBoot) &&
+             state_ !== "saved" && state_ !== "managed") {
         const messages = {
             pending: cockpit.format(_("Runtime rules differ from the saved file ($0)."), persist.file || _("unknown file")),
             missing: cockpit.format(_("No persistent configuration file found$0."), persist.file ? cockpit.format(_(" ($0)"), persist.file) : ""),
@@ -3549,12 +3652,8 @@ function renderFirewallPersistState() {
             unknown: _("Unable to determine whether the rules are saved."),
         };
         lines.push(messages[state_] || messages.unknown);
-        if (persist.loadedAtBoot === false) {
-            if (persist.mechanism === "nftables.service")
-                lines.push(_("nftables.service is disabled; another service may restore these rules at boot. Persistence is not verified here."));
-            else
-                lines.push(_("No boot-time loader was detected. Even if the rules file is saved, the rules will not take effect after a reboot."));
-        }
+        if (persist.loadedAtBoot === false)
+            lines.push(_("No boot-time loader was detected. Even if the rules file is saved, the rules will not take effect after a reboot."));
     }
 
     lines.push(...(state.firewallNotices || []));
