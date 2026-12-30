@@ -19,6 +19,7 @@ export type FirewallCapability = "enable" | "disable" | "reload" | "addRule" | "
 
 export interface FirewallContext {
     read: (args: string[]) => Promise<CommandResult>;
+    readUnit: (args: string[]) => Promise<CommandResult>;
     tool: (toolId: ToolId) => string;
 }
 
@@ -135,6 +136,22 @@ export interface FirewallReadError {
 
 export type FirewallReadResult = FirewallReadSuccess | FirewallReadPermission | FirewallReadError;
 
+// A missing result must not be interpreted as permission to edit. For
+// nftables a refresh can change the set of locally managed chains.
+export function canEditFirewallRules(
+    backendId: FirewallBackendId,
+    result: FirewallReadResult | null,
+    writable: boolean,
+    loading: boolean
+): boolean {
+    if (!writable || result?.kind !== "ok" || result.readOnly)
+        return false;
+    return backendId !== "nftables" || (
+        !loading && result.serviceUnit === "nftables.service" && result.persist.loadedAtBoot === true &&
+        result.chains.length > 0 && ["saved", "pending", "missing"].includes(result.persist.state)
+    );
+}
+
 export interface FirewallRuleFormValues {
     mode?: "port" | "service" | "rich";
     chain?: string;
@@ -183,11 +200,12 @@ export async function permissionResult(
     label: string,
     output: string,
     units: string[] = [],
-    serviceUnit?: string
+    serviceUnit?: string,
+    readUnit = captureRead
 ): Promise<FirewallReadPermission> {
     const details: [string, string][] = [[_("Access"), _("Administrative access is required to read rules.")]];
     for (const unit of units) {
-        const result = await captureRead(["systemctl", "show", unit, "--property=ActiveState,UnitFileState,LoadState"]);
+        const result = await readUnit(["systemctl", "show", unit, "--property=ActiveState,UnitFileState,LoadState"]);
         if (!result.ok)
             continue;
         const values = parseSystemdShow(result.output);
