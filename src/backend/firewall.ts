@@ -2,6 +2,7 @@
 
 import {
     captureRead,
+    captureUnprivileged,
     checkToolInstalled,
     getToolCommand,
 } from "./system";
@@ -22,6 +23,7 @@ const FIREWALL_BACKEND_STORAGE_KEY = "cockpit-security:firewall-backend";
 
 export const FIREWALL_CONTEXT: FirewallContext = {
     read: captureRead,
+    readUnit: captureUnprivileged,
     tool: getToolCommand,
 };
 
@@ -77,7 +79,7 @@ export async function resolvePreferredFirewallBackend(available: FirewallBackend
     }
 
     if (available.includes("nftables")) {
-        const result = await captureRead(["systemctl", "is-enabled", "nftables.service"]);
+        const result = await captureUnprivileged(["systemctl", "is-enabled", "nftables.service"]);
         if (result.ok && /enabled/i.test(result.output))
             return "nftables";
     }

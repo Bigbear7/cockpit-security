@@ -341,3 +341,275 @@ test("Security log matcher accurately separates UFW, iptables, and non-firewall 
     assert.equal(backend.entryMatchesSecurityLogSource(usbEntry, allSource), false);
     assert.equal(backend.entryMatchesSecurityLogSource(f2bEntry, allSource), true);
 });
+
+function nftInputTable(table, policy, flags = "") {
+    return [
+        `table ${table} {`,
+        ...(flags ? [`\tflags ${flags}`] : []),
+        "\tchain inbound {",
+        "\t\ttype filter hook input priority filter;" + (policy ? ` policy ${policy};` : ""),
+        "\t}",
+        "}",
+    ].join("\n");
+}
+
+function parseNftInputs(...tables) {
+    const persist = backend.parsePersistenceReport(
+        "MECHANISM=nftables.service\nFILE=/etc/nftables.conf\nSAVE=saved\nBOOT=enabled\nFLUSH=none"
+    );
+    return backend.parseNftablesRuleset(tables.join("\n"), persist);
+}
+
+test("nftables reports separate IPv4 and IPv6 input defaults in either table order", () => {
+    const v4 = nftInputTable("ip four", "drop");
+    const v6 = nftInputTable("ip6 six", "accept");
+    for (const tables of [[v4, v6], [v6, v4]]) {
+        const parsed = parseNftInputs(...tables);
+        assert.equal(parsed.statusText, "Input defaults: IPv4 DROP, IPv6 ACCEPT");
+        assert.ok(parsed.notices.some(n => n.id === "nft-input-policy"));
+    }
+});
+
+test("nftables applies inet to both families and DROP takes precedence per family", () => {
+    const shared = nftInputTable("inet shared", "accept");
+    const v6 = nftInputTable("ip6 six", "drop");
+    assert.equal(parseNftInputs(shared, v6).statusText, "Input defaults: IPv4 ACCEPT, IPv6 DROP");
+    assert.equal(parseNftInputs(v6, shared).statusText, "Input defaults: IPv4 ACCEPT, IPv6 DROP");
+
+    const parsed = parseNftInputs(shared, nftInputTable("inet firewall", "drop"));
+    assert.equal(parsed.statusText, "Input defaults: IPv4 DROP, IPv6 DROP");
+    assert.equal(parsed.notices.some(n => n.id === "nft-input-policy"), false);
+});
+
+test("nftables distinguishes a missing family and an unknown policy from ACCEPT", () => {
+    const v4 = nftInputTable("ip four", "accept");
+    assert.equal(parseNftInputs(v4).statusText, "Input defaults: IPv4 ACCEPT, IPv6 unknown");
+    const shared = nftInputTable("inet shared", "accept");
+    for (const policy of ["", "unexpected"]) {
+        const extra = nftInputTable("ip four", policy);
+        assert.equal(parseNftInputs(shared, extra).statusText, "Input defaults: IPv4 unknown, IPv6 ACCEPT");
+    }
+});
+
+test("nftables ignores other hooks, chain types and non-IP families for input defaults", () => {
+    const output = nftInputTable("inet example", "drop");
+    const parsed = parseNftInputs(
+        output.replace("hook input", "hook forward"),
+        nftInputTable("ip custom", "drop").replace("type filter", "type nat"),
+        nftInputTable("bridge network", "drop")
+    );
+    assert.equal(parsed.statusText, "Input defaults: IPv4 unknown, IPv6 unknown");
+    assert.ok(parsed.notices.some(n => n.id === "nft-no-input-hook"));
+});
+
+test("nftables excludes dormant tables even when other flags are present", () => {
+    const active = nftInputTable("ip four", "accept");
+    for (const flags of ["dormant", "owner,dormant", "dormant, owner"]) {
+        const inactive = nftInputTable("inet sleeping", "drop", flags);
+        const parsed = parseNftInputs(inactive, active);
+        assert.equal(parsed.statusText, "Input defaults: IPv4 ACCEPT, IPv6 unknown");
+        assert.ok(parsed.notices.some(n => n.id === "nft-input-policy"));
+    }
+});
+
+test("nftables ignores policy-like text in comments and lists dormant tables separately", () => {
+    const active = nftInputTable("inet regular", "accept")
+        .replace("policy accept;", 'policy accept;\n\t\tcomment "type filter hook input priority 0; policy drop;"');
+    const sleeping = nftInputTable("inet sleeping", "drop", "dormant");
+    const result = parseNftInputs(sleeping, active);
+    assert.equal(result.statusText, "Input defaults: IPv4 ACCEPT, IPv6 ACCEPT");
+    assert.equal(result.active, false);
+    assert.doesNotMatch(result.policySummary, /sleeping/);
+    assert.equal(Object.fromEntries(result.details)["Dormant tables"], "inet sleeping");
+});
+
+function serviceOutput(name, state, executable, args = "") {
+    return [
+        "Id=" + name,
+        "LoadState=loaded",
+        "UnitFileState=" + state,
+        "ExecStart={ path=" + executable + " ; argv[]=" + executable + args + " ; ignore_errors=no ; }",
+    ].join("\n");
+}
+
+// The standard unit and candidate services must only use the unprivileged reader.
+function nftContext(readUnit) {
+    return {
+        tool: () => "nft",
+        readUnit,
+        read: async args => {
+            if (args[0] === "nft")
+                return { ok: true, output: nftInputTable("inet test", "drop") };
+            assert.equal(args[0], "sh");
+            assert.doesNotMatch(args[2], /systemctl/);
+            return { ok: true, output: "SAVE=pending\nTABLES=inet test,\nFILE=/etc/nftables.conf" };
+        },
+    };
+}
+
+test("nftables distinguishes direct loads, possible wrappers, and enabled units without granting edits", async () => {
+    const calls = [];
+    const ctx = nftContext(async args => {
+        calls.push(args);
+        assert.equal(args[0], "systemctl");
+        if (args[1] === "list-unit-files") {
+            assert.deepEqual(args.slice(args.indexOf("--") + 1), ["*nft*.service", "*firewall*.service", "*netfilter*.service"]);
+            return { ok: true, output: [
+                "nftables.service disabled",
+                "nft-direct.service enabled",
+                "nft-other.service disabled",
+                "nft-read.service enabled",
+                "nft-hidden.service masked",
+                "nft-link.service alias",
+                "nft-templ@.service disabled",
+                "unrelated.service enabled",
+            ].join("\n") };
+        }
+        assert.equal(args[1], "show");
+        if (args.includes("nftables.service"))
+            return { ok: true, output: "LoadState=loaded\nUnitFileState=disabled" };
+        assert.deepEqual(args.slice(args.indexOf("--") + 1), ["nft-direct.service", "nft-other.service", "nft-read.service"]);
+        return { ok: true, output: [
+            serviceOutput("nft-direct.service", "enabled", "/usr/sbin/nft", " -f /etc/example.conf"),
+            serviceOutput("nft-other.service", "disabled", "/usr/bin/firewall-restore.sh", " --private"),
+            serviceOutput("nft-read.service", "enabled", "/usr/sbin/nft", " list ruleset"),
+        ].join("\n\n") };
+    });
+    const parsed = await backend.nftablesBackend.read(ctx);
+    const details = Object.fromEntries(parsed.details);
+    assert.equal(parsed.readOnly, true);
+    assert.equal(parsed.chains.length, 0);
+    assert.equal(parsed.persist.state, "unknown");
+    assert.equal(parsed.persist.file, "");
+    assert.equal(parsed.notices.some(n => n.action === "persist"), false);
+    assert.equal(details["Standard loader"], "nftables.service (disabled)");
+    assert.match(details["Possible alternative loaders"], /nft-direct.service \(enabled\) — Direct nft file load/);
+    assert.match(details["Possible alternative loaders"], /nft-other.service \(disabled\) — Possible wrapper/);
+    assert.doesNotMatch(details["Possible alternative loaders"], /read\.service|example\.conf|private/);
+    assert.equal(details["Enabled loader candidates"], "nft-direct.service");
+    assert.equal(details["Verified after reboot"], "Not verified");
+    await backend.nftablesBackend.read(ctx);
+    assert.equal(calls.filter(args => args[1] === "list-unit-files").length, 1);
+    assert.equal(calls.filter(args => args.includes("nftables.service")).length, 2);
+});
+
+test("nftables keeps standard service checks independent of alternative loader discovery", async () => {
+    for (const state of ["enabled", "enabled-runtime", "static", "disabled", ""]) {
+        const ctx = nftContext(async args => {
+            if (args.includes("nftables.service") && state)
+                return { ok: true, output: "LoadState=loaded\nUnitFileState=" + state };
+            assert.notEqual(state, "enabled", "an enabled standard unit must skip discovery");
+            return { ok: false, output: "" };
+        });
+        const parsed = await backend.nftablesBackend.read(ctx);
+        const details = Object.fromEntries(parsed.details);
+        const managed = state === "enabled";
+        assert.equal(parsed.readOnly, !managed);
+        assert.equal(parsed.persist.state, managed ? "pending" : "unknown");
+        assert.equal(parsed.notices.some(n => n.action === "persist"), managed);
+        if (managed) {
+            assert.equal(details["Possible alternative loaders"], "Not checked");
+            assert.equal(details["Enabled loader candidates"], "nftables.service");
+        } else {
+            assert.match(details["Possible alternative loaders"], /inspection incomplete/);
+            assert.match(details["Enabled loader candidates"], /inspection incomplete/);
+        }
+        assert.equal(details["Verified after reboot"], "Not verified");
+        if (!state)
+            assert.match(details["Standard loader"], /Unknown/);
+    }
+});
+
+test("nftables retains a detected candidate if part of the service inspection fails", async () => {
+    const ctx = nftContext(async args => {
+        if (args.includes("nftables.service"))
+            return { ok: true, output: "LoadState=loaded\nUnitFileState=disabled" };
+        if (args[1] === "list-unit-files")
+            return { ok: true, output: "nft-one.service enabled\nnft-two.service enabled" };
+        return { ok: true, output: serviceOutput("nft-one.service", "enabled", "/sbin/nft", " --file=/etc/rules") };
+    });
+    const parsed = await backend.nftablesBackend.read(ctx);
+    const details = Object.fromEntries(parsed.details);
+    assert.equal(details["Enabled loader candidates"], "nft-one.service, Service inspection incomplete");
+    assert.equal(parsed.readOnly, true);
+    assert.equal(parsed.persist.state, "unknown");
+});
+
+test("nftables reports no matches without making claims about reboot behavior", async () => {
+    const ctx = nftContext(async args => {
+        if (args.includes("nftables.service"))
+            return { ok: true, output: "LoadState=loaded\nUnitFileState=disabled" };
+        if (args[1] === "list-unit-files")
+            return { ok: true, output: "nft-other.service enabled" };
+        return { ok: true, output: serviceOutput("nft-other.service", "enabled", "/usr/bin/other") };
+    });
+    const parsed = await backend.nftablesBackend.read(ctx);
+    const details = Object.fromEntries(parsed.details);
+    assert.equal(details["Possible alternative loaders"], "No match among nft, firewall or netfilter service names");
+    assert.equal(details["Enabled loader candidates"], "No persistently enabled loader identified");
+    assert.equal(details["Verified after reboot"], "Not verified");
+});
+
+test("nftables bounds service batches and keeps partial results when a batch fails", async () => {
+    const sizes = [];
+    const ctx = nftContext(async args => {
+        if (args.includes("nftables.service"))
+            return { ok: true, output: "LoadState=loaded\nUnitFileState=disabled" };
+        if (args[1] === "list-unit-files") {
+            const units = Array.from({ length: 65 }, (_, i) => "nft-unit" + i + ".service enabled");
+            return { ok: true, output: units.join("\n") };
+        }
+        const names = args.slice(args.indexOf("--") + 1);
+        sizes.push(names.length);
+        if (sizes.length === 1)
+            return { ok: false, output: "" };
+        return { ok: true, output: serviceOutput(names[0], "enabled", "/sbin/nft", " --file /etc/custom.nft") };
+    });
+    const parsed = await backend.nftablesBackend.read(ctx);
+    assert.deepEqual(sizes, [64, 1]);
+    assert.equal(Object.fromEntries(parsed.details)["Enabled loader candidates"], "nft-unit64.service, Service inspection incomplete");
+});
+
+test("nftables does not scan alternative services if the ruleset cannot be read", async () => {
+    const ctx = nftContext(async args => {
+        assert.equal(args[1], "show");
+        assert.ok(args.includes("nftables.service"));
+        return { ok: true, output: "LoadState=loaded\nUnitFileState=enabled" };
+    });
+    ctx.read = async () => ({ ok: false, output: "Permission denied" });
+    const parsed = await backend.nftablesBackend.read(ctx);
+    assert.equal(parsed.kind, "permission");
+});
+
+test("nftables checks every ExecStart line of a oneshot loader in either order", async () => {
+    const direct = serviceOutput("nexus-firewall.service", "enabled", "/sbin/nft", " -f /etc/example.nft");
+    const other = serviceOutput("nexus-firewall.service", "enabled", "/bin/true");
+    for (const [first, second] of [[direct, other], [other, direct]]) {
+        const ctx = nftContext(async args => {
+            if (args.includes("nftables.service"))
+                return { ok: true, output: "LoadState=loaded\nUnitFileState=disabled" };
+            if (args[1] === "list-unit-files")
+                return { ok: true, output: "nexus-firewall.service enabled" };
+            return { ok: true, output: first + "\n" + second.slice(second.indexOf("ExecStart=")) };
+        });
+        const parsed = await backend.nftablesBackend.read(ctx);
+        const details = Object.fromEntries(parsed.details);
+        assert.equal(details["Enabled loader candidates"], "nexus-firewall.service");
+        assert.match(details["Possible alternative loaders"], /Direct nft file load/);
+    }
+});
+
+test("nftables only offers rule actions with confirmed current, writable state", () => {
+    const canEdit = (result, writable = true, loading = false) =>
+        backend.canEditFirewallRules("nftables", result, writable, loading);
+    const persist = backend.parsePersistenceReport("SAVE=pending\nBOOT=enabled\nTABLES=inet test,");
+    const editable = backend.parseNftablesRuleset(nftInputTable("inet test", "drop"), persist);
+    assert.equal(canEdit(editable), true);
+    assert.equal(canEdit(editable, false), false);
+    assert.equal(canEdit(editable, true, true), false);
+    for (const value of [null, { kind: "permission" }, { kind: "error" }, { ...editable, readOnly: true },
+        { ...editable, chains: [] }, { ...editable, serviceUnit: "other.service" },
+        { ...editable, persist: { ...persist, loadedAtBoot: false } },
+        { ...editable, persist: { ...persist, state: "unknown" } }])
+        assert.equal(canEdit(value), false);
+});

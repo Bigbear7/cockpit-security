@@ -146,9 +146,9 @@ msgstr "firewalld $0 $1"
 
 #: src/backend/firewall-firewalld.ts:144
 #: src/backend/firewall-iptables.ts:231
-#: src/backend/firewall-nftables.ts:326
+#: src/backend/firewall-nftables.ts:345
 #: src/backend/firewall-ufw.ts:116
-#: src/components/firewall-panel.tsx:299
+#: src/components/firewall-panel.tsx:308
 #: src/components/firewall-panel.tsx:549
 msgid "Delete"
 msgstr "删除"
@@ -276,8 +276,8 @@ msgid "Masquerade"
 msgstr "地址伪装"
 
 #: src/backend/firewall-firewalld.ts:249
-#: src/backend/firewall-types.ts:214
-#: src/backend/firewall-types.ts:227
+#: src/backend/firewall-types.ts:232
+#: src/backend/firewall-types.ts:245
 #: src/backend/firewall-ufw.ts:137
 msgid "Persistence"
 msgstr "持久化"
@@ -308,7 +308,7 @@ msgid "No services, ports, or rich rules configured in zone $0."
 msgstr "区域 $0 中未配置服务、端口或富规则。"
 
 #: src/backend/firewall-firewalld.ts:289
-#: src/backend/firewall-nftables.ts:439
+#: src/backend/firewall-nftables.ts:465
 #: src/backend/firewall-ufw.ts:164
 msgid "Add rule"
 msgstr "添加规则"
@@ -450,9 +450,9 @@ msgstr "未保存的运行时更改会在系统重启后丢失。"
 #: src/backend/firewall-iptables.ts:180
 #: src/backend/firewall-iptables.ts:431
 #: src/backend/firewall-iptables.ts:435
-#: src/backend/firewall-nftables.ts:266
-#: src/backend/firewall-nftables.ts:512
-#: src/backend/firewall-nftables.ts:519
+#: src/backend/firewall-nftables.ts:283
+#: src/backend/firewall-nftables.ts:539
+#: src/backend/firewall-nftables.ts:546
 #: src/components/firewall-panel.tsx:439
 #: src/components/firewall-panel.tsx:506
 #: src/components/firewall-panel.tsx:672
@@ -474,7 +474,7 @@ msgstr "任意"
 
 #: src/backend/firewall-iptables.ts:220
 #: src/backend/firewall-iptables.ts:271
-#: src/backend/firewall-nftables.ts:313
+#: src/backend/firewall-nftables.ts:332
 #: src/components/firewall-rule-modal.tsx:349
 msgid "Chain"
 msgstr "链"
@@ -493,7 +493,7 @@ msgstr "管理方式"
 
 #: src/backend/firewall-iptables.ts:223
 #: src/backend/firewall-iptables.ts:233
-#: src/backend/firewall-nftables.ts:295
+#: src/backend/firewall-nftables.ts:314
 msgid "Managed by Docker"
 msgstr "由 Docker 管理"
 
@@ -502,24 +502,24 @@ msgid "iptables rule in chain $0"
 msgstr "iptables $0 链规则"
 
 #: src/backend/firewall-iptables.ts:239
-#: src/backend/firewall-nftables.ts:359
+#: src/backend/firewall-nftables.ts:378
 msgid "Default policies"
 msgstr "默认策略"
 
 #: src/backend/firewall-iptables.ts:240
-#: src/backend/firewall-nftables.ts:358
+#: src/backend/firewall-nftables.ts:377
 #: src/backend/firewall-ufw.ts:136
 #: src/components/firewall-panel.tsx:754
 msgid "Rules"
 msgstr "规则"
 
 #: src/backend/firewall-iptables.ts:241
-#: src/backend/firewall-nftables.ts:361
+#: src/backend/firewall-nftables.ts:380
 msgid "Chains"
 msgstr "链"
 
 #: src/backend/firewall-iptables.ts:241
-#: src/backend/firewall-nftables.ts:364
+#: src/backend/firewall-nftables.ts:383
 msgid "None"
 msgstr "无"
 
@@ -549,12 +549,12 @@ msgid "Source"
 msgstr "来源"
 
 #: src/backend/firewall-iptables.ts:276
-#: src/backend/firewall-nftables.ts:373
+#: src/backend/firewall-nftables.ts:394
 msgid "Rule"
 msgstr "规则"
 
 #: src/backend/firewall-iptables.ts:280
-#: src/backend/firewall-nftables.ts:378
+#: src/backend/firewall-nftables.ts:399
 msgid "All chains"
 msgstr "全部链"
 
@@ -602,231 +602,277 @@ msgstr "保存 iptables 规则？"
 msgid "Write the current runtime iptables ruleset to the persistence file so it can be restored after reboot."
 msgstr "将当前运行时 iptables 规则集写入持久化文件，以便在重启后恢复。"
 
-#: src/backend/firewall-nftables.ts:246
-#: src/backend/firewall-nftables.ts:67
-msgid "none"
-msgstr "无"
+#: src/backend/firewall-nftables-loaders.ts:28
+msgid "Direct nft file load"
+msgstr "直接使用 nft 从文件加载"
 
-#: src/backend/firewall-nftables.ts:71
-msgid "No filter hook chains detected"
-msgstr "未检测到 filter 钩子链"
+#: src/backend/firewall-nftables-loaders.ts:34
+msgid "Possible wrapper"
+msgstr "可能的封装脚本"
 
-#: src/backend/firewall-nftables.ts:78
-msgid "Input default drop"
-msgstr "input 默认拒绝"
+#: src/backend/firewall-nftables-loaders.ts:104
+msgid "$0 ($1) — $2"
+msgstr "$0（$1）— $2"
 
-#: src/backend/firewall-nftables.ts:80
-msgid "Input default accept"
-msgstr "input 默认放行"
+#: src/backend/firewall-nftables-loaders.ts:109
+msgid "Not checked"
+msgstr "未检查"
 
-#: src/backend/firewall-nftables.ts:81
-msgid "Input $0"
-msgstr "input $0"
+#: src/backend/firewall-nftables-loaders.ts:111
+#: src/backend/firewall-nftables-loaders.ts:112
+msgid "Service inspection incomplete"
+msgstr "服务检查不完整"
 
-#: src/backend/firewall-nftables.ts:81
-msgid "No input policy"
-msgstr "无 input 策略"
+#: src/backend/firewall-nftables-loaders.ts:115
+#: src/backend/firewall-nftables.ts:224
+msgid "Standard service state unknown"
+msgstr "标准服务状态未知"
 
-#: src/backend/firewall-nftables.ts:204
-msgid "nftables.service is not enabled."
-msgstr "nftables.service 未启用。"
+#: src/backend/firewall-nftables-loaders.ts:117
+msgid "Standard loader"
+msgstr "标准加载服务"
 
-#: src/backend/firewall-nftables.ts:205
-msgid "Rules are shown read-only because nftables.service does not manage the host firewall. Use the iptables backend or enable nftables.service first."
-msgstr "因本机防火墙未由 nftables.service 托管，当前规则以只读方式显示。请使用 iptables 后端，或先启用 nftables.service。"
+#: src/backend/firewall-nftables-loaders.ts:117
+msgid "nftables.service ($0)"
+msgstr "nftables.service（$0）"
 
-#: src/backend/firewall-nftables.ts:213
-msgid "Tables managed by $0 detected ($1)."
-msgstr "检测到由 $0 管理的表（$1）。"
-
-#: src/backend/firewall-nftables.ts:214
-msgid "Foreign tables are shown read-only and saving is disabled to prevent duplicating iptables or Docker rules into /etc/nftables.conf."
-msgstr "外部管理的表仅以只读方式显示，且已禁用保存功能，以防止将 iptables 或 Docker 规则重复写入 /etc/nftables.conf。"
-
-#: src/backend/firewall-nftables.ts:221
-msgid "$0 contains \"flush ruleset\"."
-msgstr "$0 包含 \"flush ruleset\"。"
-
-#: src/backend/firewall-nftables.ts:222
-msgid "Starting or reloading nftables.service will clear all live rules, including tables created by iptables or Docker."
-msgstr "启动或重新加载 nftables.service 将清空所有实时规则（包括 iptables 或 Docker 创建的表）。"
-
-#: src/backend/firewall-nftables.ts:229
-msgid "Tables not declared in $0 are read-only."
-msgstr "未在 $0 中声明的表为只读状态。"
-
-#: src/backend/firewall-nftables.ts:237
-msgid "No input hook chain detected in nftables."
-msgstr "nftables 中未检测到 input 钩子链。"
-
-#: src/backend/firewall-nftables.ts:238
-msgid "There is no nftables-level inbound filter policy active."
-msgstr "nftables 层面当前没有活动的入站过滤策略。"
-
-#: src/backend/firewall-nftables.ts:245
-msgid "Input hook chain default policy is $0."
-msgstr "input 钩子链默认策略为 $0。"
-
-#: src/backend/firewall-nftables.ts:248
-msgid "Inbound traffic is accepted by default unless explicitly dropped by rules."
-msgstr "除非被规则显式拦截，否则入站流量默认放行。"
-
-#: src/backend/firewall-nftables.ts:255
-msgid "Docker chains detected ($0)."
-msgstr "检测到 Docker 链（$0）。"
-
-#: src/backend/firewall-nftables.ts:256
-msgid "Docker-managed chains are read-only."
-msgstr "Docker 管理的链为只读状态。"
-
-#: src/backend/firewall-nftables.ts:263
-msgid "Runtime rules differ from $0."
-msgstr "运行时规则与 $0 不一致。"
-
-#: src/backend/firewall-nftables.ts:264
-msgid "Save rules to persist your changes across reboots."
-msgstr "请保存规则以使更改在重启后继续生效。"
-
-#: src/backend/firewall-nftables.ts:275
-msgid "$0 is managed externally; saving nftables would overwrite or duplicate external rules."
-msgstr "$0 由外部工具管理；保存 nftables 会覆盖或重复写入外部规则。"
-
-#: src/backend/firewall-nftables.ts:292
-msgid "Managed by $0"
-msgstr "由 $0 管理"
-
-#: src/backend/firewall-nftables.ts:297
-#: src/components/firewall-panel.tsx:691
-msgid "Read-only"
-msgstr "只读"
-
-#: src/backend/firewall-nftables.ts:298
-msgid "Table is not managed by nftables.service"
-msgstr "该表未由 nftables.service 管理"
-
-#: src/backend/firewall-nftables.ts:312
-msgid "Table"
-msgstr "表"
-
-#: src/backend/firewall-nftables.ts:314
-#: src/backend/firewall-nftables.ts:374
-msgid "Handle"
-msgstr "句柄"
-
-#: src/backend/firewall-nftables.ts:315
-msgid "Expression"
-msgstr "表达式"
-
-#: src/backend/firewall-nftables.ts:316
-#: src/backend/firewall-types.ts:189
-msgid "Access"
-msgstr "权限"
-
-#: src/backend/firewall-nftables.ts:325
-msgid "nftables rule #$0 in $1"
-msgstr "$1 中的 nftables 规则 #$0"
-
-#: src/backend/firewall-nftables.ts:341
-msgid "No input filter"
-msgstr "无 input 过滤"
-
-#: src/backend/firewall-nftables.ts:345
-msgid "$0 rule detected (read-only)."
-msgid_plural "$0 rules detected (read-only)."
-msgstr[0] "检测到 $0 条规则（只读）。"
-
-#: src/backend/firewall-nftables.ts:353
-msgid "$0 nftables rule active."
-msgid_plural "$0 nftables rules active."
-msgstr[0] "共有 $0 条活动的 nftables 规则。"
-
-#: src/backend/firewall-nftables.ts:366
-msgid "External tables"
-msgstr "外部管理的表"
-
-#: src/backend/firewall-nftables.ts:371
-msgid "Table / Chain"
-msgstr "表 / 链"
-
-#: src/backend/firewall-nftables.ts:372
-msgid "Verdict"
-msgstr "动作"
-
-#: src/backend/firewall-nftables.ts:383
-msgid "$0 (hook $1)"
-msgstr "$0（$1 钩子）"
-
-#: src/backend/firewall-nftables.ts:390
-msgid "No nftables rules configured."
-msgstr "当前没有 nftables 规则。"
-
-#: src/backend/firewall-nftables.ts:430
-msgid "Save nftables rules to $0"
-msgstr "保存 nftables 规则到 $0"
-
-#: src/backend/firewall-nftables.ts:440
-msgid "Add nftables rule"
-msgstr "添加 nftables 规则"
-
-#: src/backend/firewall-nftables.ts:441
-msgid "The rule is appended to the selected chain immediately. Use Save rules to persist into /etc/nftables.conf."
-msgstr "规则会立即追加到所选链末尾；如需持久化到 /etc/nftables.conf，请点击“保存规则”。"
-
-#: src/backend/firewall-nftables.ts:483
-msgid "Add nftables rule to $0"
-msgstr "添加 nftables 规则到 $0"
-
-#: src/backend/firewall-nftables.ts:503
-msgid "Delete nftables rule #$0"
-msgstr "删除 nftables 规则 #$0"
-
-#: src/backend/firewall-nftables.ts:514
-msgid "Save nftables rules?"
-msgstr "保存 nftables 规则？"
-
-#: src/backend/firewall-nftables.ts:516
-msgid "Write the current runtime ruleset to $0 and enable nftables.service at boot."
-msgstr "将当前运行时规则集写入 $0，并设置 nftables.service 开机自启。"
-
-#: src/backend/firewall-types.ts:189
-msgid "Administrative access is required to read rules."
-msgstr "需要管理员权限才能读取规则。"
-
-#: src/backend/firewall-types.ts:205
-msgid "Administrative access is required to read $0 rules."
-msgstr "需要管理员权限才能读取 $0 规则。"
-
-#: src/backend/firewall-types.ts:214
+#: src/backend/firewall-nftables-loaders.ts:117
+#: src/backend/firewall-types.ts:232
 #: src/backend/system.ts:211
 #: src/backend/system.ts:213
 msgid "Unknown"
 msgstr "未知"
 
-#: src/backend/firewall-types.ts:217
+#: src/backend/firewall-nftables-loaders.ts:118
+msgid "Possible alternative loaders"
+msgstr "其他可能的加载服务"
+
+#: src/backend/firewall-nftables-loaders.ts:118
+msgid "No match among nft, firewall or netfilter service names"
+msgstr "在名称含 nft、firewall 或 netfilter 的服务中未找到匹配项"
+
+#: src/backend/firewall-nftables-loaders.ts:119
+msgid "Enabled loader candidates"
+msgstr "已启用的候选加载服务"
+
+#: src/backend/firewall-nftables-loaders.ts:119
+msgid "No persistently enabled loader identified"
+msgstr "未发现持久启用的加载服务"
+
+#: src/backend/firewall-nftables-loaders.ts:120
+msgid "Verified after reboot"
+msgstr "重启后验证"
+
+#: src/backend/firewall-nftables-loaders.ts:120
+msgid "Not verified"
+msgstr "尚未验证"
+
+#: src/backend/firewall-nftables.ts:69
+msgid "none"
+msgstr "无"
+
+#: src/backend/firewall-nftables.ts:73
+msgid "No filter hook chains detected"
+msgstr "未检测到 filter 钩子链"
+
+#: src/backend/firewall-nftables.ts:208
+msgid "Input defaults: IPv4 $0, IPv6 $1"
+msgstr "入站默认策略：IPv4 $0、IPv6 $1"
+
+#: src/backend/firewall-nftables.ts:208
+msgid "unknown"
+msgstr "未知"
+
+#: src/backend/firewall-nftables.ts:224
+msgid "nftables.service is not persistently enabled."
+msgstr "nftables.service 未设置为持久启用。"
+
+#: src/backend/firewall-nftables.ts:225
+msgid "Rules are read-only. Another service may load them at boot. Restoration after a reboot has not been verified."
+msgstr "规则为只读。其他服务可能在开机时加载这些规则。尚未验证重启后是否会恢复。"
+
+#: src/backend/firewall-nftables.ts:233
+msgid "Tables managed by $0 detected ($1)."
+msgstr "检测到由 $0 管理的表（$1）。"
+
+#: src/backend/firewall-nftables.ts:234
+msgid "Foreign tables are shown read-only and saving is disabled to prevent duplicating iptables or Docker rules into /etc/nftables.conf."
+msgstr "外部管理的表仅以只读方式显示，且已禁用保存功能，以防止将 iptables 或 Docker 规则重复写入 /etc/nftables.conf。"
+
+#: src/backend/firewall-nftables.ts:241
+msgid "$0 contains \"flush ruleset\"."
+msgstr "$0 包含 \"flush ruleset\"。"
+
+#: src/backend/firewall-nftables.ts:242
+msgid "Starting or reloading nftables.service will clear all live rules, including tables created by iptables or Docker."
+msgstr "启动或重新加载 nftables.service 将清空所有实时规则（包括 iptables 或 Docker 创建的表）。"
+
+#: src/backend/firewall-nftables.ts:249
+msgid "Tables not declared in $0 are read-only."
+msgstr "未在 $0 中声明的表为只读状态。"
+
+#: src/backend/firewall-nftables.ts:257
+msgid "No active IPv4 or IPv6 nftables input filter chain was detected."
+msgstr "未检测到活动的 IPv4 或 IPv6 nftables 入站过滤链。"
+
+#: src/backend/firewall-nftables.ts:258
+msgid "Other firewall mechanisms may still filter incoming traffic."
+msgstr "其他防火墙机制仍可能过滤入站流量。"
+
+#: src/backend/firewall-nftables.ts:265
+msgid "These are base-chain defaults. Individual rules may still filter incoming traffic."
+msgstr "此处显示基本链的默认策略。具体规则仍可能过滤入站流量。"
+
+#: src/backend/firewall-nftables.ts:272
+msgid "Docker chains detected ($0)."
+msgstr "检测到 Docker 链（$0）。"
+
+#: src/backend/firewall-nftables.ts:273
+msgid "Docker-managed chains are read-only."
+msgstr "Docker 管理的链为只读状态。"
+
+#: src/backend/firewall-nftables.ts:280
+msgid "Runtime rules differ from $0."
+msgstr "运行时规则与 $0 不一致。"
+
+#: src/backend/firewall-nftables.ts:281
+msgid "Save rules to persist your changes across reboots."
+msgstr "请保存规则以使更改在重启后继续生效。"
+
+#: src/backend/firewall-nftables.ts:294
+msgid "$0 is managed externally; saving nftables would overwrite or duplicate external rules."
+msgstr "$0 由外部工具管理；保存 nftables 会覆盖或重复写入外部规则。"
+
+#: src/backend/firewall-nftables.ts:311
+msgid "Managed by $0"
+msgstr "由 $0 管理"
+
+#: src/backend/firewall-nftables.ts:316
+#: src/components/firewall-panel.tsx:691
+msgid "Read-only"
+msgstr "只读"
+
+#: src/backend/firewall-nftables.ts:317
+msgid "Table is read-only in this view"
+msgstr "该表在此视图中为只读"
+
+#: src/backend/firewall-nftables.ts:331
+msgid "Table"
+msgstr "表"
+
+#: src/backend/firewall-nftables.ts:333
+#: src/backend/firewall-nftables.ts:395
+msgid "Handle"
+msgstr "句柄"
+
+#: src/backend/firewall-nftables.ts:334
+msgid "Expression"
+msgstr "表达式"
+
+#: src/backend/firewall-nftables.ts:335
+#: src/backend/firewall-types.ts:207
+msgid "Access"
+msgstr "权限"
+
+#: src/backend/firewall-nftables.ts:344
+msgid "nftables rule #$0 in $1"
+msgstr "$1 中的 nftables 规则 #$0"
+
+#: src/backend/firewall-nftables.ts:364
+msgid "$0 rule detected (read-only)."
+msgid_plural "$0 rules detected (read-only)."
+msgstr[0] "检测到 $0 条规则（只读）。"
+
+#: src/backend/firewall-nftables.ts:372
+msgid "$0 nftables rule detected."
+msgid_plural "$0 nftables rules detected."
+msgstr[0] "检测到 $0 条 nftables 规则。"
+
+#: src/backend/firewall-nftables.ts:385
+msgid "External tables"
+msgstr "外部管理的表"
+
+#: src/backend/firewall-nftables.ts:386
+msgid "Dormant tables"
+msgstr "休眠表"
+
+#: src/backend/firewall-nftables.ts:392
+msgid "Table / Chain"
+msgstr "表 / 链"
+
+#: src/backend/firewall-nftables.ts:393
+msgid "Verdict"
+msgstr "动作"
+
+#: src/backend/firewall-nftables.ts:404
+msgid "$0 (hook $1)"
+msgstr "$0（$1 钩子）"
+
+#: src/backend/firewall-nftables.ts:411
+msgid "No nftables rules configured."
+msgstr "当前没有 nftables 规则。"
+
+#: src/backend/firewall-nftables.ts:456
+msgid "Save nftables rules to $0"
+msgstr "保存 nftables 规则到 $0"
+
+#: src/backend/firewall-nftables.ts:466
+msgid "Add nftables rule"
+msgstr "添加 nftables 规则"
+
+#: src/backend/firewall-nftables.ts:467
+msgid "The rule is appended to the selected chain immediately. Use Save rules to persist into /etc/nftables.conf."
+msgstr "规则会立即追加到所选链末尾；如需持久化到 /etc/nftables.conf，请点击“保存规则”。"
+
+#: src/backend/firewall-nftables.ts:510
+msgid "Add nftables rule to $0"
+msgstr "添加 nftables 规则到 $0"
+
+#: src/backend/firewall-nftables.ts:530
+msgid "Delete nftables rule #$0"
+msgstr "删除 nftables 规则 #$0"
+
+#: src/backend/firewall-nftables.ts:541
+msgid "Save nftables rules?"
+msgstr "保存 nftables 规则？"
+
+#: src/backend/firewall-nftables.ts:543
+msgid "Write the current runtime ruleset to $0 and enable nftables.service at boot."
+msgstr "将当前运行时规则集写入 $0，并设置 nftables.service 开机自启。"
+
+#: src/backend/firewall-types.ts:207
+msgid "Administrative access is required to read rules."
+msgstr "需要管理员权限才能读取规则。"
+
+#: src/backend/firewall-types.ts:223
+msgid "Administrative access is required to read $0 rules."
+msgstr "需要管理员权限才能读取 $0 规则。"
+
+#: src/backend/firewall-types.ts:235
 msgid "Persisted"
 msgstr "已持久化"
 
-#: src/backend/firewall-types.ts:218
+#: src/backend/firewall-types.ts:236
 msgid "Managed by service"
 msgstr "由服务管理"
 
-#: src/backend/firewall-types.ts:219
+#: src/backend/firewall-types.ts:237
 msgid "Unsaved runtime changes"
 msgstr "运行时规则未保存"
 
-#: src/backend/firewall-types.ts:220
+#: src/backend/firewall-types.ts:238
 msgid "No saved rules file"
 msgstr "未找到持久化规则文件"
 
-#: src/backend/firewall-types.ts:221
+#: src/backend/firewall-types.ts:239
 msgid "Unreadable (administrative access required)"
 msgstr "无法读取（需要管理员权限）"
 
-#: src/backend/firewall-types.ts:222
+#: src/backend/firewall-types.ts:240
 msgid "No persistence mechanism detected"
 msgstr "未检测到持久化机制"
 
-#: src/backend/firewall-types.ts:223
+#: src/backend/firewall-types.ts:241
 msgid "Unable to verify"
 msgstr "无法确认"
 
@@ -1094,7 +1140,7 @@ msgid "Loaded"
 msgstr "已加载"
 
 #: src/backend/system.ts:256
-#: src/components/firewall-panel.tsx:245
+#: src/components/firewall-panel.tsx:254
 msgid "$0 failed."
 msgstr "$0 失败。"
 
@@ -1509,53 +1555,53 @@ msgstr "没有活动的 jail"
 msgid "No Fail2Ban jails are currently enabled in your configuration."
 msgstr "当前配置中没有启用的 Fail2Ban jail。"
 
-#: src/components/firewall-panel.tsx:263
+#: src/components/firewall-panel.tsx:272
 msgid "Continue"
 msgstr "继续"
 
-#: src/components/firewall-panel.tsx:291
+#: src/components/firewall-panel.tsx:300
 msgid "$0 currently manages host rules; direct edits may be overwritten on reload."
 msgstr "$0 正在管理主机规则；直接修改可能会在重新加载时被覆盖。"
 
-#: src/components/firewall-panel.tsx:297
+#: src/components/firewall-panel.tsx:306
 msgid "Delete $0?"
 msgstr "删除 $0？"
 
-#: src/components/firewall-panel.tsx:298
+#: src/components/firewall-panel.tsx:307
 msgid "This rule will be removed immediately and cannot be undone."
 msgstr "规则将立即被删除，且不可撤销。"
 
-#: src/components/firewall-panel.tsx:304
+#: src/components/firewall-panel.tsx:313
 msgid "Failed to delete rule."
 msgstr "删除规则失败。"
 
-#: src/components/firewall-panel.tsx:307
+#: src/components/firewall-panel.tsx:316
 msgid "Deleted $0."
 msgstr "已删除 $0。"
 
-#: src/components/firewall-panel.tsx:323
+#: src/components/firewall-panel.tsx:332
 msgid "$0 manages firewall rules on this host; direct edits may be overwritten when it reloads."
 msgstr "$0 正在管理此主机的防火墙规则；直接修改可能会在其重新加载时被覆盖。"
 
-#: src/components/firewall-panel.tsx:354
+#: src/components/firewall-panel.tsx:363
 msgid "Detecting firewall backends..."
 msgstr "正在检测防火墙后端..."
 
-#: src/components/firewall-panel.tsx:366
+#: src/components/firewall-panel.tsx:375
 msgid "No firewall backend is installed"
 msgstr "未安装防火墙后端"
 
-#: src/components/firewall-panel.tsx:367
+#: src/components/firewall-panel.tsx:376
 msgid "Install a firewall manager such as UFW, firewalld, nftables, or iptables to configure firewall rules."
 msgstr "请安装防火墙管理工具（如 UFW、firewalld、nftables 或 iptables）以配置防火墙规则。"
 
-#: src/components/firewall-panel.tsx:372
 #: src/components/firewall-panel.tsx:381
-#: src/components/firewall-panel.tsx:406
+#: src/components/firewall-panel.tsx:390
+#: src/components/firewall-panel.tsx:415
 msgid "Install $0"
 msgstr "安装 $0"
 
-#: src/components/firewall-panel.tsx:400
+#: src/components/firewall-panel.tsx:409
 msgid "$0 is not installed"
 msgstr "未安装 $0"
 

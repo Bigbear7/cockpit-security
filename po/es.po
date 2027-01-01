@@ -150,9 +150,9 @@ msgstr "firewalld $0 $1"
 
 #: src/backend/firewall-firewalld.ts:144
 #: src/backend/firewall-iptables.ts:231
-#: src/backend/firewall-nftables.ts:326
+#: src/backend/firewall-nftables.ts:345
 #: src/backend/firewall-ufw.ts:116
-#: src/components/firewall-panel.tsx:299
+#: src/components/firewall-panel.tsx:308
 #: src/components/firewall-panel.tsx:549
 msgid "Delete"
 msgstr "Eliminar"
@@ -283,8 +283,8 @@ msgid "Masquerade"
 msgstr "Enmascaramiento"
 
 #: src/backend/firewall-firewalld.ts:249
-#: src/backend/firewall-types.ts:214
-#: src/backend/firewall-types.ts:227
+#: src/backend/firewall-types.ts:232
+#: src/backend/firewall-types.ts:245
 #: src/backend/firewall-ufw.ts:137
 msgid "Persistence"
 msgstr "Persistencia"
@@ -315,7 +315,7 @@ msgid "No services, ports, or rich rules configured in zone $0."
 msgstr "No hay servicios, puertos ni reglas enriquecidas en la zona $0."
 
 #: src/backend/firewall-firewalld.ts:289
-#: src/backend/firewall-nftables.ts:439
+#: src/backend/firewall-nftables.ts:465
 #: src/backend/firewall-ufw.ts:164
 msgid "Add rule"
 msgstr "Añadir regla"
@@ -457,9 +457,9 @@ msgstr "Los cambios activos sin guardar se perderán al reiniciar."
 #: src/backend/firewall-iptables.ts:180
 #: src/backend/firewall-iptables.ts:431
 #: src/backend/firewall-iptables.ts:435
-#: src/backend/firewall-nftables.ts:266
-#: src/backend/firewall-nftables.ts:512
-#: src/backend/firewall-nftables.ts:519
+#: src/backend/firewall-nftables.ts:283
+#: src/backend/firewall-nftables.ts:539
+#: src/backend/firewall-nftables.ts:546
 #: src/components/firewall-panel.tsx:439
 #: src/components/firewall-panel.tsx:506
 #: src/components/firewall-panel.tsx:672
@@ -481,7 +481,7 @@ msgstr "cualquiera"
 
 #: src/backend/firewall-iptables.ts:220
 #: src/backend/firewall-iptables.ts:271
-#: src/backend/firewall-nftables.ts:313
+#: src/backend/firewall-nftables.ts:332
 #: src/components/firewall-rule-modal.tsx:349
 msgid "Chain"
 msgstr "Cadena"
@@ -500,7 +500,7 @@ msgstr "Gestión"
 
 #: src/backend/firewall-iptables.ts:223
 #: src/backend/firewall-iptables.ts:233
-#: src/backend/firewall-nftables.ts:295
+#: src/backend/firewall-nftables.ts:314
 msgid "Managed by Docker"
 msgstr "Gestionado por Docker"
 
@@ -509,24 +509,24 @@ msgid "iptables rule in chain $0"
 msgstr "Regla de iptables en la cadena $0"
 
 #: src/backend/firewall-iptables.ts:239
-#: src/backend/firewall-nftables.ts:359
+#: src/backend/firewall-nftables.ts:378
 msgid "Default policies"
 msgstr "Políticas predeterminadas"
 
 #: src/backend/firewall-iptables.ts:240
-#: src/backend/firewall-nftables.ts:358
+#: src/backend/firewall-nftables.ts:377
 #: src/backend/firewall-ufw.ts:136
 #: src/components/firewall-panel.tsx:754
 msgid "Rules"
 msgstr "Reglas"
 
 #: src/backend/firewall-iptables.ts:241
-#: src/backend/firewall-nftables.ts:361
+#: src/backend/firewall-nftables.ts:380
 msgid "Chains"
 msgstr "Cadenas"
 
 #: src/backend/firewall-iptables.ts:241
-#: src/backend/firewall-nftables.ts:364
+#: src/backend/firewall-nftables.ts:383
 msgid "None"
 msgstr "Ninguno"
 
@@ -557,12 +557,12 @@ msgid "Source"
 msgstr "Origen"
 
 #: src/backend/firewall-iptables.ts:276
-#: src/backend/firewall-nftables.ts:373
+#: src/backend/firewall-nftables.ts:394
 msgid "Rule"
 msgstr "Regla"
 
 #: src/backend/firewall-iptables.ts:280
-#: src/backend/firewall-nftables.ts:378
+#: src/backend/firewall-nftables.ts:399
 msgid "All chains"
 msgstr "Todas las cadenas"
 
@@ -610,233 +610,279 @@ msgstr "¿Guardar las reglas de iptables?"
 msgid "Write the current runtime iptables ruleset to the persistence file so it can be restored after reboot."
 msgstr "Se guardarán las reglas activas de iptables en un archivo para poder restaurarlas al reiniciar."
 
-#: src/backend/firewall-nftables.ts:246
-#: src/backend/firewall-nftables.ts:67
-msgid "none"
-msgstr "ninguno"
+#: src/backend/firewall-nftables-loaders.ts:28
+msgid "Direct nft file load"
+msgstr "Carga directa desde un archivo con nft"
 
-#: src/backend/firewall-nftables.ts:71
-msgid "No filter hook chains detected"
-msgstr "No se detectaron cadenas con enlace de filtrado"
+#: src/backend/firewall-nftables-loaders.ts:34
+msgid "Possible wrapper"
+msgstr "Posible script envoltorio"
 
-#: src/backend/firewall-nftables.ts:78
-msgid "Input default drop"
-msgstr "Descartar tráfico entrante por defecto"
+#: src/backend/firewall-nftables-loaders.ts:104
+msgid "$0 ($1) — $2"
+msgstr "$0 ($1) — $2"
 
-#: src/backend/firewall-nftables.ts:80
-msgid "Input default accept"
-msgstr "Aceptar tráfico entrante por defecto"
+#: src/backend/firewall-nftables-loaders.ts:109
+msgid "Not checked"
+msgstr "Sin comprobar"
 
-#: src/backend/firewall-nftables.ts:81
-msgid "Input $0"
-msgstr "Entrada: $0"
+#: src/backend/firewall-nftables-loaders.ts:111
+#: src/backend/firewall-nftables-loaders.ts:112
+msgid "Service inspection incomplete"
+msgstr "Inspección de servicios incompleta"
 
-#: src/backend/firewall-nftables.ts:81
-msgid "No input policy"
-msgstr "Sin política de entrada"
+#: src/backend/firewall-nftables-loaders.ts:115
+#: src/backend/firewall-nftables.ts:224
+msgid "Standard service state unknown"
+msgstr "Estado desconocido del servicio estándar"
 
-#: src/backend/firewall-nftables.ts:204
-msgid "nftables.service is not enabled."
-msgstr "nftables.service no está habilitado."
+#: src/backend/firewall-nftables-loaders.ts:117
+msgid "Standard loader"
+msgstr "Servicio de carga estándar"
 
-#: src/backend/firewall-nftables.ts:205
-msgid "Rules are shown read-only because nftables.service does not manage the host firewall. Use the iptables backend or enable nftables.service first."
-msgstr "Las reglas son de solo lectura porque nftables.service no gestiona el cortafuegos del equipo. Use el motor iptables o habilite primero nftables.service."
+#: src/backend/firewall-nftables-loaders.ts:117
+msgid "nftables.service ($0)"
+msgstr "nftables.service ($0)"
 
-#: src/backend/firewall-nftables.ts:213
-msgid "Tables managed by $0 detected ($1)."
-msgstr "Se detectaron tablas gestionadas por $0 ($1)."
-
-#: src/backend/firewall-nftables.ts:214
-msgid "Foreign tables are shown read-only and saving is disabled to prevent duplicating iptables or Docker rules into /etc/nftables.conf."
-msgstr "Las tablas externas son de solo lectura y se ha desactivado el guardado para evitar duplicar reglas de iptables o Docker en /etc/nftables.conf."
-
-#: src/backend/firewall-nftables.ts:221
-msgid "$0 contains \"flush ruleset\"."
-msgstr "$0 contiene «flush ruleset»."
-
-#: src/backend/firewall-nftables.ts:222
-msgid "Starting or reloading nftables.service will clear all live rules, including tables created by iptables or Docker."
-msgstr "Al iniciar o recargar nftables.service se borrarán todas las reglas activas, incluidas las tablas creadas por iptables o Docker."
-
-#: src/backend/firewall-nftables.ts:229
-msgid "Tables not declared in $0 are read-only."
-msgstr "Las tablas no declaradas en $0 son de solo lectura."
-
-#: src/backend/firewall-nftables.ts:237
-msgid "No input hook chain detected in nftables."
-msgstr "No se detectaron cadenas con enlace input en nftables."
-
-#: src/backend/firewall-nftables.ts:238
-msgid "There is no nftables-level inbound filter policy active."
-msgstr "No hay políticas de filtrado de entrada activas en nftables."
-
-#: src/backend/firewall-nftables.ts:245
-msgid "Input hook chain default policy is $0."
-msgstr "Política predeterminada de la cadena con enlace input: $0."
-
-#: src/backend/firewall-nftables.ts:248
-msgid "Inbound traffic is accepted by default unless explicitly dropped by rules."
-msgstr "Se acepta el tráfico entrante salvo que una regla lo descarte explícitamente."
-
-#: src/backend/firewall-nftables.ts:255
-msgid "Docker chains detected ($0)."
-msgstr "Se detectaron cadenas de Docker ($0)."
-
-#: src/backend/firewall-nftables.ts:256
-msgid "Docker-managed chains are read-only."
-msgstr "Las cadenas gestionadas por Docker son de solo lectura."
-
-#: src/backend/firewall-nftables.ts:263
-msgid "Runtime rules differ from $0."
-msgstr "Las reglas activas difieren de las de $0."
-
-#: src/backend/firewall-nftables.ts:264
-msgid "Save rules to persist your changes across reboots."
-msgstr "Guarde las reglas para conservar los cambios al reiniciar."
-
-#: src/backend/firewall-nftables.ts:275
-msgid "$0 is managed externally; saving nftables would overwrite or duplicate external rules."
-msgstr "$0 se gestiona externamente. Guardar nftables sobrescribiría o duplicaría reglas externas."
-
-#: src/backend/firewall-nftables.ts:292
-msgid "Managed by $0"
-msgstr "Gestionado por $0"
-
-#: src/backend/firewall-nftables.ts:297
-#: src/components/firewall-panel.tsx:691
-msgid "Read-only"
-msgstr "Solo lectura"
-
-#: src/backend/firewall-nftables.ts:298
-msgid "Table is not managed by nftables.service"
-msgstr "Tabla no gestionada por nftables.service"
-
-#: src/backend/firewall-nftables.ts:312
-msgid "Table"
-msgstr "Tabla"
-
-#: src/backend/firewall-nftables.ts:314
-#: src/backend/firewall-nftables.ts:374
-msgid "Handle"
-msgstr "Identificador"
-
-#: src/backend/firewall-nftables.ts:315
-msgid "Expression"
-msgstr "Expresión"
-
-#: src/backend/firewall-nftables.ts:316
-#: src/backend/firewall-types.ts:189
-msgid "Access"
-msgstr "Acceso"
-
-#: src/backend/firewall-nftables.ts:325
-msgid "nftables rule #$0 in $1"
-msgstr "Regla de nftables n.º $0 en $1"
-
-#: src/backend/firewall-nftables.ts:341
-msgid "No input filter"
-msgstr "Sin filtro de entrada"
-
-#: src/backend/firewall-nftables.ts:345
-msgid "$0 rule detected (read-only)."
-msgid_plural "$0 rules detected (read-only)."
-msgstr[0] "Se detectó $0 regla (solo lectura)."
-msgstr[1] "Se detectaron $0 reglas (solo lectura)."
-
-#: src/backend/firewall-nftables.ts:353
-msgid "$0 nftables rule active."
-msgid_plural "$0 nftables rules active."
-msgstr[0] "$0 regla de nftables activa."
-msgstr[1] "$0 reglas de nftables activas."
-
-#: src/backend/firewall-nftables.ts:366
-msgid "External tables"
-msgstr "Tablas externas"
-
-#: src/backend/firewall-nftables.ts:371
-msgid "Table / Chain"
-msgstr "Tabla / Cadena"
-
-#: src/backend/firewall-nftables.ts:372
-msgid "Verdict"
-msgstr "Veredicto"
-
-#: src/backend/firewall-nftables.ts:383
-msgid "$0 (hook $1)"
-msgstr "$0 (enlace $1)"
-
-#: src/backend/firewall-nftables.ts:390
-msgid "No nftables rules configured."
-msgstr "No hay reglas de nftables configuradas."
-
-#: src/backend/firewall-nftables.ts:430
-msgid "Save nftables rules to $0"
-msgstr "Guardar reglas de nftables en $0"
-
-#: src/backend/firewall-nftables.ts:440
-msgid "Add nftables rule"
-msgstr "Añadir regla de nftables"
-
-#: src/backend/firewall-nftables.ts:441
-msgid "The rule is appended to the selected chain immediately. Use Save rules to persist into /etc/nftables.conf."
-msgstr "La regla se añade de inmediato al final de la cadena seleccionada. Pulse «Guardar reglas» para guardarla en /etc/nftables.conf."
-
-#: src/backend/firewall-nftables.ts:483
-msgid "Add nftables rule to $0"
-msgstr "Añadir regla de nftables a $0"
-
-#: src/backend/firewall-nftables.ts:503
-msgid "Delete nftables rule #$0"
-msgstr "Eliminar regla de nftables n.º $0"
-
-#: src/backend/firewall-nftables.ts:514
-msgid "Save nftables rules?"
-msgstr "¿Guardar las reglas de nftables?"
-
-#: src/backend/firewall-nftables.ts:516
-msgid "Write the current runtime ruleset to $0 and enable nftables.service at boot."
-msgstr "Escribir las reglas activas en $0 y habilitar nftables.service al arrancar."
-
-#: src/backend/firewall-types.ts:189
-msgid "Administrative access is required to read rules."
-msgstr "Se necesitan privilegios de administrador para leer las reglas."
-
-#: src/backend/firewall-types.ts:205
-msgid "Administrative access is required to read $0 rules."
-msgstr "Se necesitan privilegios de administrador para leer las reglas de $0."
-
-#: src/backend/firewall-types.ts:214
+#: src/backend/firewall-nftables-loaders.ts:117
+#: src/backend/firewall-types.ts:232
 #: src/backend/system.ts:211
 #: src/backend/system.ts:213
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: src/backend/firewall-types.ts:217
+#: src/backend/firewall-nftables-loaders.ts:118
+msgid "Possible alternative loaders"
+msgstr "Posibles servicios de carga alternativos"
+
+#: src/backend/firewall-nftables-loaders.ts:118
+msgid "No match among nft, firewall or netfilter service names"
+msgstr "Ningún servicio contiene nft, firewall o netfilter en el nombre y cumple los criterios de carga"
+
+#: src/backend/firewall-nftables-loaders.ts:119
+msgid "Enabled loader candidates"
+msgstr "Posibles servicios de carga habilitados"
+
+#: src/backend/firewall-nftables-loaders.ts:119
+msgid "No persistently enabled loader identified"
+msgstr "No se identificó ningún servicio de carga habilitado de forma permanente"
+
+#: src/backend/firewall-nftables-loaders.ts:120
+msgid "Verified after reboot"
+msgstr "Verificación tras el reinicio"
+
+#: src/backend/firewall-nftables-loaders.ts:120
+msgid "Not verified"
+msgstr "Sin verificar"
+
+#: src/backend/firewall-nftables.ts:69
+msgid "none"
+msgstr "ninguno"
+
+#: src/backend/firewall-nftables.ts:73
+msgid "No filter hook chains detected"
+msgstr "No se detectaron cadenas con enlace de filtrado"
+
+#: src/backend/firewall-nftables.ts:208
+msgid "Input defaults: IPv4 $0, IPv6 $1"
+msgstr "Políticas de entrada predeterminadas: IPv4 $0, IPv6 $1"
+
+#: src/backend/firewall-nftables.ts:208
+msgid "unknown"
+msgstr "desconocida"
+
+#: src/backend/firewall-nftables.ts:224
+msgid "nftables.service is not persistently enabled."
+msgstr "nftables.service no está habilitado de forma permanente."
+
+#: src/backend/firewall-nftables.ts:225
+msgid "Rules are read-only. Another service may load them at boot. Restoration after a reboot has not been verified."
+msgstr "Las reglas son de solo lectura. Otro servicio podría cargarlas al arrancar. No se ha verificado que se restauren tras un reinicio."
+
+#: src/backend/firewall-nftables.ts:233
+msgid "Tables managed by $0 detected ($1)."
+msgstr "Se detectaron tablas gestionadas por $0 ($1)."
+
+#: src/backend/firewall-nftables.ts:234
+msgid "Foreign tables are shown read-only and saving is disabled to prevent duplicating iptables or Docker rules into /etc/nftables.conf."
+msgstr "Las tablas externas son de solo lectura y se ha desactivado el guardado para evitar duplicar reglas de iptables o Docker en /etc/nftables.conf."
+
+#: src/backend/firewall-nftables.ts:241
+msgid "$0 contains \"flush ruleset\"."
+msgstr "$0 contiene «flush ruleset»."
+
+#: src/backend/firewall-nftables.ts:242
+msgid "Starting or reloading nftables.service will clear all live rules, including tables created by iptables or Docker."
+msgstr "Al iniciar o recargar nftables.service se borrarán todas las reglas activas, incluidas las tablas creadas por iptables o Docker."
+
+#: src/backend/firewall-nftables.ts:249
+msgid "Tables not declared in $0 are read-only."
+msgstr "Las tablas no declaradas en $0 son de solo lectura."
+
+#: src/backend/firewall-nftables.ts:257
+msgid "No active IPv4 or IPv6 nftables input filter chain was detected."
+msgstr "No se detectó ninguna cadena activa de nftables que filtre el tráfico entrante IPv4 o IPv6."
+
+#: src/backend/firewall-nftables.ts:258
+msgid "Other firewall mechanisms may still filter incoming traffic."
+msgstr "Otros mecanismos del cortafuegos podrían seguir filtrando el tráfico entrante."
+
+#: src/backend/firewall-nftables.ts:265
+msgid "These are base-chain defaults. Individual rules may still filter incoming traffic."
+msgstr "Estas son las políticas predeterminadas de las cadenas base. Las reglas individuales pueden seguir filtrando el tráfico entrante."
+
+#: src/backend/firewall-nftables.ts:272
+msgid "Docker chains detected ($0)."
+msgstr "Se detectaron cadenas de Docker ($0)."
+
+#: src/backend/firewall-nftables.ts:273
+msgid "Docker-managed chains are read-only."
+msgstr "Las cadenas gestionadas por Docker son de solo lectura."
+
+#: src/backend/firewall-nftables.ts:280
+msgid "Runtime rules differ from $0."
+msgstr "Las reglas activas difieren de las de $0."
+
+#: src/backend/firewall-nftables.ts:281
+msgid "Save rules to persist your changes across reboots."
+msgstr "Guarde las reglas para conservar los cambios al reiniciar."
+
+#: src/backend/firewall-nftables.ts:294
+msgid "$0 is managed externally; saving nftables would overwrite or duplicate external rules."
+msgstr "$0 se gestiona externamente. Guardar nftables sobrescribiría o duplicaría reglas externas."
+
+#: src/backend/firewall-nftables.ts:311
+msgid "Managed by $0"
+msgstr "Gestionado por $0"
+
+#: src/backend/firewall-nftables.ts:316
+#: src/components/firewall-panel.tsx:691
+msgid "Read-only"
+msgstr "Solo lectura"
+
+#: src/backend/firewall-nftables.ts:317
+msgid "Table is read-only in this view"
+msgstr "La tabla es de solo lectura en esta vista"
+
+#: src/backend/firewall-nftables.ts:331
+msgid "Table"
+msgstr "Tabla"
+
+#: src/backend/firewall-nftables.ts:333
+#: src/backend/firewall-nftables.ts:395
+msgid "Handle"
+msgstr "Identificador"
+
+#: src/backend/firewall-nftables.ts:334
+msgid "Expression"
+msgstr "Expresión"
+
+#: src/backend/firewall-nftables.ts:335
+#: src/backend/firewall-types.ts:207
+msgid "Access"
+msgstr "Acceso"
+
+#: src/backend/firewall-nftables.ts:344
+msgid "nftables rule #$0 in $1"
+msgstr "Regla de nftables n.º $0 en $1"
+
+#: src/backend/firewall-nftables.ts:364
+msgid "$0 rule detected (read-only)."
+msgid_plural "$0 rules detected (read-only)."
+msgstr[0] "Se detectó $0 regla (solo lectura)."
+msgstr[1] "Se detectaron $0 reglas (solo lectura)."
+
+#: src/backend/firewall-nftables.ts:372
+msgid "$0 nftables rule detected."
+msgid_plural "$0 nftables rules detected."
+msgstr[0] "$0 regla de nftables detectada."
+msgstr[1] "$0 reglas de nftables detectadas."
+
+#: src/backend/firewall-nftables.ts:385
+msgid "External tables"
+msgstr "Tablas externas"
+
+#: src/backend/firewall-nftables.ts:386
+msgid "Dormant tables"
+msgstr "Tablas inactivas"
+
+#: src/backend/firewall-nftables.ts:392
+msgid "Table / Chain"
+msgstr "Tabla / Cadena"
+
+#: src/backend/firewall-nftables.ts:393
+msgid "Verdict"
+msgstr "Veredicto"
+
+#: src/backend/firewall-nftables.ts:404
+msgid "$0 (hook $1)"
+msgstr "$0 (enlace $1)"
+
+#: src/backend/firewall-nftables.ts:411
+msgid "No nftables rules configured."
+msgstr "No hay reglas de nftables configuradas."
+
+#: src/backend/firewall-nftables.ts:456
+msgid "Save nftables rules to $0"
+msgstr "Guardar reglas de nftables en $0"
+
+#: src/backend/firewall-nftables.ts:466
+msgid "Add nftables rule"
+msgstr "Añadir regla de nftables"
+
+#: src/backend/firewall-nftables.ts:467
+msgid "The rule is appended to the selected chain immediately. Use Save rules to persist into /etc/nftables.conf."
+msgstr "La regla se añade de inmediato al final de la cadena seleccionada. Pulse «Guardar reglas» para guardarla en /etc/nftables.conf."
+
+#: src/backend/firewall-nftables.ts:510
+msgid "Add nftables rule to $0"
+msgstr "Añadir regla de nftables a $0"
+
+#: src/backend/firewall-nftables.ts:530
+msgid "Delete nftables rule #$0"
+msgstr "Eliminar regla de nftables n.º $0"
+
+#: src/backend/firewall-nftables.ts:541
+msgid "Save nftables rules?"
+msgstr "¿Guardar las reglas de nftables?"
+
+#: src/backend/firewall-nftables.ts:543
+msgid "Write the current runtime ruleset to $0 and enable nftables.service at boot."
+msgstr "Escribir las reglas activas en $0 y habilitar nftables.service al arrancar."
+
+#: src/backend/firewall-types.ts:207
+msgid "Administrative access is required to read rules."
+msgstr "Se necesitan privilegios de administrador para leer las reglas."
+
+#: src/backend/firewall-types.ts:223
+msgid "Administrative access is required to read $0 rules."
+msgstr "Se necesitan privilegios de administrador para leer las reglas de $0."
+
+#: src/backend/firewall-types.ts:235
 msgid "Persisted"
 msgstr "Guardado de forma permanente"
 
-#: src/backend/firewall-types.ts:218
+#: src/backend/firewall-types.ts:236
 msgid "Managed by service"
 msgstr "Gestionado por el servicio"
 
-#: src/backend/firewall-types.ts:219
+#: src/backend/firewall-types.ts:237
 msgid "Unsaved runtime changes"
 msgstr "Cambios activos sin guardar"
 
-#: src/backend/firewall-types.ts:220
+#: src/backend/firewall-types.ts:238
 msgid "No saved rules file"
 msgstr "Sin archivo de reglas guardadas"
 
-#: src/backend/firewall-types.ts:221
+#: src/backend/firewall-types.ts:239
 msgid "Unreadable (administrative access required)"
 msgstr "No se puede leer (se requieren privilegios de administrador)"
 
-#: src/backend/firewall-types.ts:222
+#: src/backend/firewall-types.ts:240
 msgid "No persistence mechanism detected"
 msgstr "No se detectó ningún mecanismo de persistencia"
 
-#: src/backend/firewall-types.ts:223
+#: src/backend/firewall-types.ts:241
 msgid "Unable to verify"
 msgstr "No se pudo verificar"
 
@@ -1105,7 +1151,7 @@ msgid "Loaded"
 msgstr "Cargado"
 
 #: src/backend/system.ts:256
-#: src/components/firewall-panel.tsx:245
+#: src/components/firewall-panel.tsx:254
 msgid "$0 failed."
 msgstr "Error en $0."
 
@@ -1521,53 +1567,53 @@ msgstr "No hay jails activas"
 msgid "No Fail2Ban jails are currently enabled in your configuration."
 msgstr "No hay jails de Fail2Ban habilitadas en la configuración actual."
 
-#: src/components/firewall-panel.tsx:263
+#: src/components/firewall-panel.tsx:272
 msgid "Continue"
 msgstr "Continuar"
 
-#: src/components/firewall-panel.tsx:291
+#: src/components/firewall-panel.tsx:300
 msgid "$0 currently manages host rules; direct edits may be overwritten on reload."
 msgstr "$0 gestiona las reglas del equipo. Los cambios directos pueden sobrescribirse al recargar."
 
-#: src/components/firewall-panel.tsx:297
+#: src/components/firewall-panel.tsx:306
 msgid "Delete $0?"
 msgstr "¿Eliminar $0?"
 
-#: src/components/firewall-panel.tsx:298
+#: src/components/firewall-panel.tsx:307
 msgid "This rule will be removed immediately and cannot be undone."
 msgstr "La regla se eliminará de inmediato. Esta acción no se puede deshacer."
 
-#: src/components/firewall-panel.tsx:304
+#: src/components/firewall-panel.tsx:313
 msgid "Failed to delete rule."
 msgstr "No se pudo eliminar la regla."
 
-#: src/components/firewall-panel.tsx:307
+#: src/components/firewall-panel.tsx:316
 msgid "Deleted $0."
 msgstr "Se eliminó $0."
 
-#: src/components/firewall-panel.tsx:323
+#: src/components/firewall-panel.tsx:332
 msgid "$0 manages firewall rules on this host; direct edits may be overwritten when it reloads."
 msgstr "$0 gestiona las reglas del cortafuegos de este equipo. Los cambios directos pueden sobrescribirse al recargar."
 
-#: src/components/firewall-panel.tsx:354
+#: src/components/firewall-panel.tsx:363
 msgid "Detecting firewall backends..."
 msgstr "Detectando motores de cortafuegos…"
 
-#: src/components/firewall-panel.tsx:366
+#: src/components/firewall-panel.tsx:375
 msgid "No firewall backend is installed"
 msgstr "No hay ningún motor de cortafuegos instalado"
 
-#: src/components/firewall-panel.tsx:367
+#: src/components/firewall-panel.tsx:376
 msgid "Install a firewall manager such as UFW, firewalld, nftables, or iptables to configure firewall rules."
 msgstr "Instale un gestor de cortafuegos como UFW, firewalld, nftables o iptables para configurar las reglas."
 
-#: src/components/firewall-panel.tsx:372
 #: src/components/firewall-panel.tsx:381
-#: src/components/firewall-panel.tsx:406
+#: src/components/firewall-panel.tsx:390
+#: src/components/firewall-panel.tsx:415
 msgid "Install $0"
 msgstr "Instalar $0"
 
-#: src/components/firewall-panel.tsx:400
+#: src/components/firewall-panel.tsx:409
 msgid "$0 is not installed"
 msgstr "$0 no está instalado"
 

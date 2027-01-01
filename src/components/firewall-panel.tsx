@@ -50,6 +50,7 @@ import {
     FIREWALL_BACKENDS,
     FIREWALL_BACKEND_ORDER,
     FIREWALL_CONTEXT,
+    canEditFirewallRules,
     type FirewallBackendId,
     type FirewallCell,
     type FirewallDeleteSpec,
@@ -205,6 +206,14 @@ export const FirewallPanel: React.FC<FirewallPanelProps> = ({
     }
 
     const okResult = result?.kind === "ok" ? result : null;
+    const canEdit = canEditFirewallRules(backendId, result, writable, loading);
+    const canReload = canEdit && backend.capabilities.includes("reload");
+    const canPersist = canEdit && backend.capabilities.includes("persist") &&
+        !okResult?.persist.blocked &&
+        okResult?.persist.state !== "saved" &&
+        okResult?.persist.state !== "managed";
+    const canAddRule = canEdit && backend.capabilities.includes("addRule");
+    const canDeleteRule = canEdit && backend.capabilities.includes("deleteRule");
 
     const filteredRows = useMemo(() => {
         if (!okResult)
@@ -227,7 +236,7 @@ export const FirewallPanel: React.FC<FirewallPanelProps> = ({
     }, [filteredRows, currentPage, perPage]);
 
     const runQuickAction = async (actionKey: "enable" | "disable" | "reload" | "persist") => {
-        if (!writable)
+        if (!writable || (actionKey === "persist" && !canPersist) || (actionKey === "reload" && !canReload))
             return;
         const quick = backend.quickActions(
             FIREWALL_CONTEXT,
@@ -281,7 +290,7 @@ export const FirewallPanel: React.FC<FirewallPanelProps> = ({
     };
 
     const handleDeleteRule = (deleteSpec: FirewallDeleteSpec) => {
-        if (!writable || deleteSpec.disabled)
+        if (!canDeleteRule || deleteSpec.disabled)
             return;
         const plan = backend.buildDeleteRule(FIREWALL_CONTEXT, deleteSpec);
         if (!plan)
@@ -313,7 +322,7 @@ export const FirewallPanel: React.FC<FirewallPanelProps> = ({
     };
 
     const handleOpenAddModal = () => {
-        if (!writable || okResult?.readOnly)
+        if (!canAddRule)
             return;
 
         const existingServices = backendId === "firewalld" && okResult
@@ -415,15 +424,6 @@ export const FirewallPanel: React.FC<FirewallPanelProps> = ({
     }
 
     const canToggle = backend.capabilities.includes("enable") && backend.capabilities.includes("disable") && okResult !== null && okResult.active !== null;
-    const canReload = writable && backend.capabilities.includes("reload") && !okResult?.readOnly;
-    const canPersist = writable &&
-        backend.capabilities.includes("persist") &&
-        !okResult?.readOnly &&
-        !okResult?.persist?.blocked &&
-        okResult?.persist?.state !== "saved" &&
-        okResult?.persist?.state !== "managed";
-    const canAddRule = writable && backend.capabilities.includes("addRule") && !okResult?.readOnly;
-    const canDeleteRule = writable && backend.capabilities.includes("deleteRule") && !okResult?.readOnly;
 
     const overviewKebabItems: React.ReactNode[] = [];
     if (canReload) {

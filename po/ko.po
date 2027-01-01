@@ -146,9 +146,9 @@ msgstr "firewalld $0 $1"
 
 #: src/backend/firewall-firewalld.ts:144
 #: src/backend/firewall-iptables.ts:231
-#: src/backend/firewall-nftables.ts:326
+#: src/backend/firewall-nftables.ts:345
 #: src/backend/firewall-ufw.ts:116
-#: src/components/firewall-panel.tsx:299
+#: src/components/firewall-panel.tsx:308
 #: src/components/firewall-panel.tsx:549
 msgid "Delete"
 msgstr "삭제"
@@ -276,8 +276,8 @@ msgid "Masquerade"
 msgstr "마스커레이드"
 
 #: src/backend/firewall-firewalld.ts:249
-#: src/backend/firewall-types.ts:214
-#: src/backend/firewall-types.ts:227
+#: src/backend/firewall-types.ts:232
+#: src/backend/firewall-types.ts:245
 #: src/backend/firewall-ufw.ts:137
 msgid "Persistence"
 msgstr "영구 저장"
@@ -308,7 +308,7 @@ msgid "No services, ports, or rich rules configured in zone $0."
 msgstr "$0 영역에 설정된 서비스, 포트 또는 리치 규칙이 없습니다."
 
 #: src/backend/firewall-firewalld.ts:289
-#: src/backend/firewall-nftables.ts:439
+#: src/backend/firewall-nftables.ts:465
 #: src/backend/firewall-ufw.ts:164
 msgid "Add rule"
 msgstr "규칙 추가"
@@ -450,9 +450,9 @@ msgstr "저장하지 않은 런타임 변경 사항은 재부팅하면 사라집
 #: src/backend/firewall-iptables.ts:180
 #: src/backend/firewall-iptables.ts:431
 #: src/backend/firewall-iptables.ts:435
-#: src/backend/firewall-nftables.ts:266
-#: src/backend/firewall-nftables.ts:512
-#: src/backend/firewall-nftables.ts:519
+#: src/backend/firewall-nftables.ts:283
+#: src/backend/firewall-nftables.ts:539
+#: src/backend/firewall-nftables.ts:546
 #: src/components/firewall-panel.tsx:439
 #: src/components/firewall-panel.tsx:506
 #: src/components/firewall-panel.tsx:672
@@ -474,7 +474,7 @@ msgstr "모두"
 
 #: src/backend/firewall-iptables.ts:220
 #: src/backend/firewall-iptables.ts:271
-#: src/backend/firewall-nftables.ts:313
+#: src/backend/firewall-nftables.ts:332
 #: src/components/firewall-rule-modal.tsx:349
 msgid "Chain"
 msgstr "체인"
@@ -493,7 +493,7 @@ msgstr "관리"
 
 #: src/backend/firewall-iptables.ts:223
 #: src/backend/firewall-iptables.ts:233
-#: src/backend/firewall-nftables.ts:295
+#: src/backend/firewall-nftables.ts:314
 msgid "Managed by Docker"
 msgstr "Docker에서 관리"
 
@@ -502,24 +502,24 @@ msgid "iptables rule in chain $0"
 msgstr "$0 체인의 iptables 규칙"
 
 #: src/backend/firewall-iptables.ts:239
-#: src/backend/firewall-nftables.ts:359
+#: src/backend/firewall-nftables.ts:378
 msgid "Default policies"
 msgstr "기본 정책"
 
 #: src/backend/firewall-iptables.ts:240
-#: src/backend/firewall-nftables.ts:358
+#: src/backend/firewall-nftables.ts:377
 #: src/backend/firewall-ufw.ts:136
 #: src/components/firewall-panel.tsx:754
 msgid "Rules"
 msgstr "규칙"
 
 #: src/backend/firewall-iptables.ts:241
-#: src/backend/firewall-nftables.ts:361
+#: src/backend/firewall-nftables.ts:380
 msgid "Chains"
 msgstr "체인"
 
 #: src/backend/firewall-iptables.ts:241
-#: src/backend/firewall-nftables.ts:364
+#: src/backend/firewall-nftables.ts:383
 msgid "None"
 msgstr "없음"
 
@@ -549,12 +549,12 @@ msgid "Source"
 msgstr "소스"
 
 #: src/backend/firewall-iptables.ts:276
-#: src/backend/firewall-nftables.ts:373
+#: src/backend/firewall-nftables.ts:394
 msgid "Rule"
 msgstr "규칙"
 
 #: src/backend/firewall-iptables.ts:280
-#: src/backend/firewall-nftables.ts:378
+#: src/backend/firewall-nftables.ts:399
 msgid "All chains"
 msgstr "모든 체인"
 
@@ -602,231 +602,277 @@ msgstr "iptables 규칙을 저장하시겠습니까?"
 msgid "Write the current runtime iptables ruleset to the persistence file so it can be restored after reboot."
 msgstr "재부팅 후 복원할 수 있도록 현재 iptables 규칙 집합을 영구 저장 파일에 기록합니다."
 
-#: src/backend/firewall-nftables.ts:246
-#: src/backend/firewall-nftables.ts:67
-msgid "none"
-msgstr "없음"
+#: src/backend/firewall-nftables-loaders.ts:28
+msgid "Direct nft file load"
+msgstr "nft로 파일 직접 불러오기"
 
-#: src/backend/firewall-nftables.ts:71
-msgid "No filter hook chains detected"
-msgstr "필터 후크 체인 없음"
+#: src/backend/firewall-nftables-loaders.ts:34
+msgid "Possible wrapper"
+msgstr "래퍼일 가능성 있음"
 
-#: src/backend/firewall-nftables.ts:78
-msgid "Input default drop"
-msgstr "기본적으로 입력 폐기"
+#: src/backend/firewall-nftables-loaders.ts:104
+msgid "$0 ($1) — $2"
+msgstr "$0 ($1) — $2"
 
-#: src/backend/firewall-nftables.ts:80
-msgid "Input default accept"
-msgstr "기본적으로 입력 허용"
+#: src/backend/firewall-nftables-loaders.ts:109
+msgid "Not checked"
+msgstr "검사하지 않음"
 
-#: src/backend/firewall-nftables.ts:81
-msgid "Input $0"
-msgstr "입력: $0"
+#: src/backend/firewall-nftables-loaders.ts:111
+#: src/backend/firewall-nftables-loaders.ts:112
+msgid "Service inspection incomplete"
+msgstr "서비스 검사 미완료"
 
-#: src/backend/firewall-nftables.ts:81
-msgid "No input policy"
-msgstr "입력 정책 없음"
+#: src/backend/firewall-nftables-loaders.ts:115
+#: src/backend/firewall-nftables.ts:224
+msgid "Standard service state unknown"
+msgstr "표준 서비스 상태를 알 수 없음"
 
-#: src/backend/firewall-nftables.ts:204
-msgid "nftables.service is not enabled."
-msgstr "nftables.service가 비활성화되어 있습니다."
+#: src/backend/firewall-nftables-loaders.ts:117
+msgid "Standard loader"
+msgstr "표준 로더"
 
-#: src/backend/firewall-nftables.ts:205
-msgid "Rules are shown read-only because nftables.service does not manage the host firewall. Use the iptables backend or enable nftables.service first."
-msgstr "nftables.service가 호스트 방화벽을 관리하지 않아 규칙이 읽기 전용입니다. iptables 백엔드를 사용하거나 먼저 nftables.service를 활성화하세요."
+#: src/backend/firewall-nftables-loaders.ts:117
+msgid "nftables.service ($0)"
+msgstr "nftables.service ($0)"
 
-#: src/backend/firewall-nftables.ts:213
-msgid "Tables managed by $0 detected ($1)."
-msgstr "$0에서 관리하는 테이블을 감지했습니다($1)."
-
-#: src/backend/firewall-nftables.ts:214
-msgid "Foreign tables are shown read-only and saving is disabled to prevent duplicating iptables or Docker rules into /etc/nftables.conf."
-msgstr "iptables 또는 Docker 규칙이 /etc/nftables.conf에 중복 기록되지 않도록 외부 테이블은 읽기 전용으로 표시되며 저장이 비활성화됩니다."
-
-#: src/backend/firewall-nftables.ts:221
-msgid "$0 contains \"flush ruleset\"."
-msgstr "$0에 “flush ruleset”이 포함되어 있습니다."
-
-#: src/backend/firewall-nftables.ts:222
-msgid "Starting or reloading nftables.service will clear all live rules, including tables created by iptables or Docker."
-msgstr "nftables.service를 시작하거나 다시 불러오면 iptables 또는 Docker에서 만든 테이블을 포함한 모든 활성 규칙이 삭제됩니다."
-
-#: src/backend/firewall-nftables.ts:229
-msgid "Tables not declared in $0 are read-only."
-msgstr "$0에 선언되지 않은 테이블은 읽기 전용입니다."
-
-#: src/backend/firewall-nftables.ts:237
-msgid "No input hook chain detected in nftables."
-msgstr "nftables에서 input 후크 체인을 찾지 못했습니다."
-
-#: src/backend/firewall-nftables.ts:238
-msgid "There is no nftables-level inbound filter policy active."
-msgstr "nftables에 활성 인바운드 필터 정책이 없습니다."
-
-#: src/backend/firewall-nftables.ts:245
-msgid "Input hook chain default policy is $0."
-msgstr "input 후크 체인의 기본 정책은 $0입니다."
-
-#: src/backend/firewall-nftables.ts:248
-msgid "Inbound traffic is accepted by default unless explicitly dropped by rules."
-msgstr "규칙에서 명시적으로 폐기하지 않는 한 인바운드 트래픽은 기본적으로 허용됩니다."
-
-#: src/backend/firewall-nftables.ts:255
-msgid "Docker chains detected ($0)."
-msgstr "Docker 체인을 감지했습니다($0)."
-
-#: src/backend/firewall-nftables.ts:256
-msgid "Docker-managed chains are read-only."
-msgstr "Docker에서 관리하는 체인은 읽기 전용입니다."
-
-#: src/backend/firewall-nftables.ts:263
-msgid "Runtime rules differ from $0."
-msgstr "런타임 규칙이 $0의 내용과 다릅니다."
-
-#: src/backend/firewall-nftables.ts:264
-msgid "Save rules to persist your changes across reboots."
-msgstr "재부팅 후에도 변경 사항을 유지하려면 규칙을 저장하세요."
-
-#: src/backend/firewall-nftables.ts:275
-msgid "$0 is managed externally; saving nftables would overwrite or duplicate external rules."
-msgstr "$0은 외부에서 관리됩니다. nftables를 저장하면 외부 규칙이 덮어써지거나 중복됩니다."
-
-#: src/backend/firewall-nftables.ts:292
-msgid "Managed by $0"
-msgstr "$0에서 관리"
-
-#: src/backend/firewall-nftables.ts:297
-#: src/components/firewall-panel.tsx:691
-msgid "Read-only"
-msgstr "읽기 전용"
-
-#: src/backend/firewall-nftables.ts:298
-msgid "Table is not managed by nftables.service"
-msgstr "nftables.service에서 관리하지 않는 테이블"
-
-#: src/backend/firewall-nftables.ts:312
-msgid "Table"
-msgstr "테이블"
-
-#: src/backend/firewall-nftables.ts:314
-#: src/backend/firewall-nftables.ts:374
-msgid "Handle"
-msgstr "핸들"
-
-#: src/backend/firewall-nftables.ts:315
-msgid "Expression"
-msgstr "표현식"
-
-#: src/backend/firewall-nftables.ts:316
-#: src/backend/firewall-types.ts:189
-msgid "Access"
-msgstr "접근"
-
-#: src/backend/firewall-nftables.ts:325
-msgid "nftables rule #$0 in $1"
-msgstr "$1의 nftables 규칙 #$0"
-
-#: src/backend/firewall-nftables.ts:341
-msgid "No input filter"
-msgstr "입력 필터 없음"
-
-#: src/backend/firewall-nftables.ts:345
-msgid "$0 rule detected (read-only)."
-msgid_plural "$0 rules detected (read-only)."
-msgstr[0] "규칙 $0개 감지됨(읽기 전용)."
-
-#: src/backend/firewall-nftables.ts:353
-msgid "$0 nftables rule active."
-msgid_plural "$0 nftables rules active."
-msgstr[0] "활성 nftables 규칙 $0개."
-
-#: src/backend/firewall-nftables.ts:366
-msgid "External tables"
-msgstr "외부 테이블"
-
-#: src/backend/firewall-nftables.ts:371
-msgid "Table / Chain"
-msgstr "테이블 / 체인"
-
-#: src/backend/firewall-nftables.ts:372
-msgid "Verdict"
-msgstr "판정"
-
-#: src/backend/firewall-nftables.ts:383
-msgid "$0 (hook $1)"
-msgstr "$0(후크 $1)"
-
-#: src/backend/firewall-nftables.ts:390
-msgid "No nftables rules configured."
-msgstr "설정된 nftables 규칙이 없습니다."
-
-#: src/backend/firewall-nftables.ts:430
-msgid "Save nftables rules to $0"
-msgstr "nftables 규칙을 $0에 저장"
-
-#: src/backend/firewall-nftables.ts:440
-msgid "Add nftables rule"
-msgstr "nftables 규칙 추가"
-
-#: src/backend/firewall-nftables.ts:441
-msgid "The rule is appended to the selected chain immediately. Use Save rules to persist into /etc/nftables.conf."
-msgstr "선택한 체인 끝에 규칙이 즉시 추가됩니다. /etc/nftables.conf에 저장하려면 ‘규칙 저장’을 선택하세요."
-
-#: src/backend/firewall-nftables.ts:483
-msgid "Add nftables rule to $0"
-msgstr "$0에 nftables 규칙 추가"
-
-#: src/backend/firewall-nftables.ts:503
-msgid "Delete nftables rule #$0"
-msgstr "nftables 규칙 #$0 삭제"
-
-#: src/backend/firewall-nftables.ts:514
-msgid "Save nftables rules?"
-msgstr "nftables 규칙을 저장하시겠습니까?"
-
-#: src/backend/firewall-nftables.ts:516
-msgid "Write the current runtime ruleset to $0 and enable nftables.service at boot."
-msgstr "현재 규칙 집합을 $0에 기록하고 부팅 시 nftables.service를 활성화합니다."
-
-#: src/backend/firewall-types.ts:189
-msgid "Administrative access is required to read rules."
-msgstr "규칙을 읽으려면 관리자 권한이 필요합니다."
-
-#: src/backend/firewall-types.ts:205
-msgid "Administrative access is required to read $0 rules."
-msgstr "$0 규칙을 읽으려면 관리자 권한이 필요합니다."
-
-#: src/backend/firewall-types.ts:214
+#: src/backend/firewall-nftables-loaders.ts:117
+#: src/backend/firewall-types.ts:232
 #: src/backend/system.ts:211
 #: src/backend/system.ts:213
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: src/backend/firewall-types.ts:217
+#: src/backend/firewall-nftables-loaders.ts:118
+msgid "Possible alternative loaders"
+msgstr "대체 로더 후보"
+
+#: src/backend/firewall-nftables-loaders.ts:118
+msgid "No match among nft, firewall or netfilter service names"
+msgstr "이름에 nft, firewall 또는 netfilter가 포함된 서비스 중 일치하는 항목 없음"
+
+#: src/backend/firewall-nftables-loaders.ts:119
+msgid "Enabled loader candidates"
+msgstr "활성화된 로더 후보"
+
+#: src/backend/firewall-nftables-loaders.ts:119
+msgid "No persistently enabled loader identified"
+msgstr "영구적으로 활성화된 로더를 찾지 못함"
+
+#: src/backend/firewall-nftables-loaders.ts:120
+msgid "Verified after reboot"
+msgstr "재부팅 후 확인 여부"
+
+#: src/backend/firewall-nftables-loaders.ts:120
+msgid "Not verified"
+msgstr "확인되지 않음"
+
+#: src/backend/firewall-nftables.ts:69
+msgid "none"
+msgstr "없음"
+
+#: src/backend/firewall-nftables.ts:73
+msgid "No filter hook chains detected"
+msgstr "필터 후크 체인 없음"
+
+#: src/backend/firewall-nftables.ts:208
+msgid "Input defaults: IPv4 $0, IPv6 $1"
+msgstr "입력 기본 정책: IPv4 $0, IPv6 $1"
+
+#: src/backend/firewall-nftables.ts:208
+msgid "unknown"
+msgstr "알 수 없음"
+
+#: src/backend/firewall-nftables.ts:224
+msgid "nftables.service is not persistently enabled."
+msgstr "nftables.service가 영구적으로 활성화되어 있지 않습니다."
+
+#: src/backend/firewall-nftables.ts:225
+msgid "Rules are read-only. Another service may load them at boot. Restoration after a reboot has not been verified."
+msgstr "규칙은 읽기 전용입니다. 부팅 시 다른 서비스가 규칙을 불러올 수 있습니다. 재부팅 후 규칙이 복원되는지는 확인되지 않았습니다."
+
+#: src/backend/firewall-nftables.ts:233
+msgid "Tables managed by $0 detected ($1)."
+msgstr "$0에서 관리하는 테이블을 감지했습니다($1)."
+
+#: src/backend/firewall-nftables.ts:234
+msgid "Foreign tables are shown read-only and saving is disabled to prevent duplicating iptables or Docker rules into /etc/nftables.conf."
+msgstr "iptables 또는 Docker 규칙이 /etc/nftables.conf에 중복 기록되지 않도록 외부 테이블은 읽기 전용으로 표시되며 저장이 비활성화됩니다."
+
+#: src/backend/firewall-nftables.ts:241
+msgid "$0 contains \"flush ruleset\"."
+msgstr "$0에 “flush ruleset”이 포함되어 있습니다."
+
+#: src/backend/firewall-nftables.ts:242
+msgid "Starting or reloading nftables.service will clear all live rules, including tables created by iptables or Docker."
+msgstr "nftables.service를 시작하거나 다시 불러오면 iptables 또는 Docker에서 만든 테이블을 포함한 모든 활성 규칙이 삭제됩니다."
+
+#: src/backend/firewall-nftables.ts:249
+msgid "Tables not declared in $0 are read-only."
+msgstr "$0에 선언되지 않은 테이블은 읽기 전용입니다."
+
+#: src/backend/firewall-nftables.ts:257
+msgid "No active IPv4 or IPv6 nftables input filter chain was detected."
+msgstr "활성 상태인 IPv4 또는 IPv6 nftables 입력 필터 체인을 찾지 못했습니다."
+
+#: src/backend/firewall-nftables.ts:258
+msgid "Other firewall mechanisms may still filter incoming traffic."
+msgstr "다른 방화벽 기능이 수신 트래픽을 필터링할 수도 있습니다."
+
+#: src/backend/firewall-nftables.ts:265
+msgid "These are base-chain defaults. Individual rules may still filter incoming traffic."
+msgstr "기본 체인의 기본 정책입니다. 개별 규칙에 따라 수신 트래픽이 필터링될 수도 있습니다."
+
+#: src/backend/firewall-nftables.ts:272
+msgid "Docker chains detected ($0)."
+msgstr "Docker 체인을 감지했습니다($0)."
+
+#: src/backend/firewall-nftables.ts:273
+msgid "Docker-managed chains are read-only."
+msgstr "Docker에서 관리하는 체인은 읽기 전용입니다."
+
+#: src/backend/firewall-nftables.ts:280
+msgid "Runtime rules differ from $0."
+msgstr "런타임 규칙이 $0의 내용과 다릅니다."
+
+#: src/backend/firewall-nftables.ts:281
+msgid "Save rules to persist your changes across reboots."
+msgstr "재부팅 후에도 변경 사항을 유지하려면 규칙을 저장하세요."
+
+#: src/backend/firewall-nftables.ts:294
+msgid "$0 is managed externally; saving nftables would overwrite or duplicate external rules."
+msgstr "$0은 외부에서 관리됩니다. nftables를 저장하면 외부 규칙이 덮어써지거나 중복됩니다."
+
+#: src/backend/firewall-nftables.ts:311
+msgid "Managed by $0"
+msgstr "$0에서 관리"
+
+#: src/backend/firewall-nftables.ts:316
+#: src/components/firewall-panel.tsx:691
+msgid "Read-only"
+msgstr "읽기 전용"
+
+#: src/backend/firewall-nftables.ts:317
+msgid "Table is read-only in this view"
+msgstr "이 보기에서 테이블은 읽기 전용입니다"
+
+#: src/backend/firewall-nftables.ts:331
+msgid "Table"
+msgstr "테이블"
+
+#: src/backend/firewall-nftables.ts:333
+#: src/backend/firewall-nftables.ts:395
+msgid "Handle"
+msgstr "핸들"
+
+#: src/backend/firewall-nftables.ts:334
+msgid "Expression"
+msgstr "표현식"
+
+#: src/backend/firewall-nftables.ts:335
+#: src/backend/firewall-types.ts:207
+msgid "Access"
+msgstr "접근"
+
+#: src/backend/firewall-nftables.ts:344
+msgid "nftables rule #$0 in $1"
+msgstr "$1의 nftables 규칙 #$0"
+
+#: src/backend/firewall-nftables.ts:364
+msgid "$0 rule detected (read-only)."
+msgid_plural "$0 rules detected (read-only)."
+msgstr[0] "규칙 $0개 감지됨(읽기 전용)."
+
+#: src/backend/firewall-nftables.ts:372
+msgid "$0 nftables rule detected."
+msgid_plural "$0 nftables rules detected."
+msgstr[0] "nftables 규칙 $0개를 감지했습니다."
+
+#: src/backend/firewall-nftables.ts:385
+msgid "External tables"
+msgstr "외부 테이블"
+
+#: src/backend/firewall-nftables.ts:386
+msgid "Dormant tables"
+msgstr "휴면 테이블"
+
+#: src/backend/firewall-nftables.ts:392
+msgid "Table / Chain"
+msgstr "테이블 / 체인"
+
+#: src/backend/firewall-nftables.ts:393
+msgid "Verdict"
+msgstr "판정"
+
+#: src/backend/firewall-nftables.ts:404
+msgid "$0 (hook $1)"
+msgstr "$0(후크 $1)"
+
+#: src/backend/firewall-nftables.ts:411
+msgid "No nftables rules configured."
+msgstr "설정된 nftables 규칙이 없습니다."
+
+#: src/backend/firewall-nftables.ts:456
+msgid "Save nftables rules to $0"
+msgstr "nftables 규칙을 $0에 저장"
+
+#: src/backend/firewall-nftables.ts:466
+msgid "Add nftables rule"
+msgstr "nftables 규칙 추가"
+
+#: src/backend/firewall-nftables.ts:467
+msgid "The rule is appended to the selected chain immediately. Use Save rules to persist into /etc/nftables.conf."
+msgstr "선택한 체인 끝에 규칙이 즉시 추가됩니다. /etc/nftables.conf에 저장하려면 ‘규칙 저장’을 선택하세요."
+
+#: src/backend/firewall-nftables.ts:510
+msgid "Add nftables rule to $0"
+msgstr "$0에 nftables 규칙 추가"
+
+#: src/backend/firewall-nftables.ts:530
+msgid "Delete nftables rule #$0"
+msgstr "nftables 규칙 #$0 삭제"
+
+#: src/backend/firewall-nftables.ts:541
+msgid "Save nftables rules?"
+msgstr "nftables 규칙을 저장하시겠습니까?"
+
+#: src/backend/firewall-nftables.ts:543
+msgid "Write the current runtime ruleset to $0 and enable nftables.service at boot."
+msgstr "현재 규칙 집합을 $0에 기록하고 부팅 시 nftables.service를 활성화합니다."
+
+#: src/backend/firewall-types.ts:207
+msgid "Administrative access is required to read rules."
+msgstr "규칙을 읽으려면 관리자 권한이 필요합니다."
+
+#: src/backend/firewall-types.ts:223
+msgid "Administrative access is required to read $0 rules."
+msgstr "$0 규칙을 읽으려면 관리자 권한이 필요합니다."
+
+#: src/backend/firewall-types.ts:235
 msgid "Persisted"
 msgstr "영구 저장됨"
 
-#: src/backend/firewall-types.ts:218
+#: src/backend/firewall-types.ts:236
 msgid "Managed by service"
 msgstr "서비스에서 관리"
 
-#: src/backend/firewall-types.ts:219
+#: src/backend/firewall-types.ts:237
 msgid "Unsaved runtime changes"
 msgstr "저장하지 않은 런타임 변경 사항"
 
-#: src/backend/firewall-types.ts:220
+#: src/backend/firewall-types.ts:238
 msgid "No saved rules file"
 msgstr "저장된 규칙 파일 없음"
 
-#: src/backend/firewall-types.ts:221
+#: src/backend/firewall-types.ts:239
 msgid "Unreadable (administrative access required)"
 msgstr "읽을 수 없음(관리자 권한 필요)"
 
-#: src/backend/firewall-types.ts:222
+#: src/backend/firewall-types.ts:240
 msgid "No persistence mechanism detected"
 msgstr "영구 저장 방식이 감지되지 않음"
 
-#: src/backend/firewall-types.ts:223
+#: src/backend/firewall-types.ts:241
 msgid "Unable to verify"
 msgstr "확인할 수 없음"
 
@@ -1094,7 +1140,7 @@ msgid "Loaded"
 msgstr "불러옴"
 
 #: src/backend/system.ts:256
-#: src/components/firewall-panel.tsx:245
+#: src/components/firewall-panel.tsx:254
 msgid "$0 failed."
 msgstr "$0 실패."
 
@@ -1509,53 +1555,53 @@ msgstr "활성 Jail 없음"
 msgid "No Fail2Ban jails are currently enabled in your configuration."
 msgstr "현재 설정에 활성화된 Fail2Ban Jail이 없습니다."
 
-#: src/components/firewall-panel.tsx:263
+#: src/components/firewall-panel.tsx:272
 msgid "Continue"
 msgstr "진행"
 
-#: src/components/firewall-panel.tsx:291
+#: src/components/firewall-panel.tsx:300
 msgid "$0 currently manages host rules; direct edits may be overwritten on reload."
 msgstr "현재 $0에서 호스트 규칙을 관리합니다. 다시 불러오면 직접 변경한 내용이 덮어써질 수 있습니다."
 
-#: src/components/firewall-panel.tsx:297
+#: src/components/firewall-panel.tsx:306
 msgid "Delete $0?"
 msgstr "$0을 삭제하시겠습니까?"
 
-#: src/components/firewall-panel.tsx:298
+#: src/components/firewall-panel.tsx:307
 msgid "This rule will be removed immediately and cannot be undone."
 msgstr "이 규칙은 즉시 삭제되며 되돌릴 수 없습니다."
 
-#: src/components/firewall-panel.tsx:304
+#: src/components/firewall-panel.tsx:313
 msgid "Failed to delete rule."
 msgstr "규칙 삭제에 실패했습니다."
 
-#: src/components/firewall-panel.tsx:307
+#: src/components/firewall-panel.tsx:316
 msgid "Deleted $0."
 msgstr "$0을 삭제했습니다."
 
-#: src/components/firewall-panel.tsx:323
+#: src/components/firewall-panel.tsx:332
 msgid "$0 manages firewall rules on this host; direct edits may be overwritten when it reloads."
 msgstr "$0에서 이 호스트의 방화벽 규칙을 관리합니다. 다시 불러오면 직접 변경한 내용이 덮어써질 수 있습니다."
 
-#: src/components/firewall-panel.tsx:354
+#: src/components/firewall-panel.tsx:363
 msgid "Detecting firewall backends..."
 msgstr "방화벽 백엔드 감지 중…"
 
-#: src/components/firewall-panel.tsx:366
+#: src/components/firewall-panel.tsx:375
 msgid "No firewall backend is installed"
 msgstr "설치된 방화벽 백엔드 없음"
 
-#: src/components/firewall-panel.tsx:367
+#: src/components/firewall-panel.tsx:376
 msgid "Install a firewall manager such as UFW, firewalld, nftables, or iptables to configure firewall rules."
 msgstr "방화벽 규칙을 설정하려면 UFW, firewalld, nftables 또는 iptables 등의 방화벽 관리자를 설치하세요."
 
-#: src/components/firewall-panel.tsx:372
 #: src/components/firewall-panel.tsx:381
-#: src/components/firewall-panel.tsx:406
+#: src/components/firewall-panel.tsx:390
+#: src/components/firewall-panel.tsx:415
 msgid "Install $0"
 msgstr "$0 설치"
 
-#: src/components/firewall-panel.tsx:400
+#: src/components/firewall-panel.tsx:409
 msgid "$0 is not installed"
 msgstr "$0이 설치되지 않음"
 
